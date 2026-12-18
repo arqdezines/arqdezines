@@ -1,0 +1,27 @@
+
+:root {
+    /* LIGHT THEME - DEFAULT */
+
+    --color-background: #f7f6f2;
+    --color-surface: #ffffff;
+    --color-primary: #292925;
+    --color-secondary: #77766f;
+    --color-accent: #b6a995;
+    --color-border: #e7e4dc;
+
+    --color-hover: #f2f0eb;
+    --color-input: #ffffff;
+    --color-table-header: #f7f6f2;
+
+    --color-success: #397047;
+    --color-danger: #a24c4c;
+    --color-warning: #98733b;
+
+    --font-heading: "Cormorant Garamond", serif;
+    --font-body: "Manrope", sans-serif;
+
+    --container-width: 1440px;
+
+    --transition: 0.3s ease;
+}
+

@@ -1,0 +1,261 @@
+
+.services-page {
+    background: var(--color-ivory, #f8f6f1);
+    min-height: 100vh;
+}
+
+.services-hero {
+    padding: 110px 8% 100px;
+    text-align: center;
+    background: #eeeae2;
+}
+
+.services-eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 600;
+    color: #927d62;
+    margin-bottom: 22px;
+}
+
+.services-hero h1 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(42px, 6vw, 76px);
+    font-weight: 500;
+    line-height: 1.05;
+    color: #292721;
+    margin: 0 0 25px;
+}
+
+.services-hero p {
+    max-width: 620px;
+    margin: 0 auto;
+    color: #77736c;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.services-list-section {
+    padding: 90px 8%;
+}
+
+.services-section-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.services-section-heading h2 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: clamp(36px, 4vw, 52px);
+    font-weight: 500;
+    color: #292721;
+    margin: 0;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px;
+}
+
+.service-card {
+    background: #fff;
+    overflow: hidden;
+}
+
+.service-card-image {
+    width: 100%;
+    height: 280px;
+    overflow: hidden;
+    background: #e9e5dd;
+}
+
+.service-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.service-card:hover .service-card-image img {
+    transform: scale(1.05);
+}
+
+.service-image-placeholder {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #77736c;
+    font-size: 13px;
+}
+
+.service-card-content {
+    padding: 28px;
+}
+
+.service-card-number {
+    display: block;
+    color: #a38d6d;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.service-card-content h3 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 29px;
+    font-weight: 500;
+    color: #292721;
+    margin: 0 0 14px;
+}
+
+.service-card-content p {
+    color: #77736c;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0 0 24px;
+}
+
+.service-card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #292721;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: gap 0.3s ease;
+}
+
+.service-card-link:hover {
+    gap: 16px;
+}
+
+.services-loading,
+.services-message {
+    min-height: 350px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+    color: #77736c;
+}
+
+.services-message h2 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 34px;
+    color: #292721;
+    margin-bottom: 10px;
+}
+
+.services-spinner {
+    width: 30px;
+    height: 30px;
+    animation: services-spin 1s linear infinite;
+}
+
+@keyframes services-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 1000px) {
+    .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .services-hero {
+        padding: 75px 6%;
+    }
+
+    .services-list-section {
+        padding: 65px 6%;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .service-card-image {
+        height: 250px;
+    }
+}
+/* Services Page Responsive Improvements */
+
+.services-page,
+.services-page *,
+.services-page *::before,
+.services-page *::after {
+    box-sizing: border-box;
+}
+
+.service-card {
+    min-width: 0;
+}
+
+.service-card-image img {
+    display: block;
+}
+
+.service-card-content h3,
+.service-card-content p {
+    overflow-wrap: anywhere;
+}
+
+.service-card-link {
+    min-height: 44px;
+}
+
+.service-card-link:focus-visible {
+    outline: 2px solid #927d62;
+    outline-offset: 4px;
+}
+
+@media (min-width: 651px) {
+    .service-card-image {
+        height: auto;
+        aspect-ratio: 4 / 3;
+    }
+}
+
+@media (max-width: 650px) {
+    .services-hero h1 {
+        font-size: clamp(38px, 9vw, 55px);
+    }
+
+    .service-card-image {
+        height: auto;
+        aspect-ratio: 16 / 10;
+    }
+
+    .service-card-content {
+        padding: 23px;
+    }
+}
+
+@media (hover: none) {
+    .service-card:hover .service-card-image img {
+        transform: none;
+    }
+
+    .service-card-link:hover {
+        gap: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .services-page *,
+    .services-page *::before,
+    .services-page *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

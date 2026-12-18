@@ -1,0 +1,622 @@
+
+.client-project-details-page {
+    width: 100%;
+    color: var(--color-primary);
+}
+
+/* Back Button */
+
+.client-project-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 13px;
+    margin-bottom: 24px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 5px;
+    color: var(--color-primary);
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.client-project-back-btn:hover {
+    background: var(--color-primary);
+    color: white;
+}
+
+/* Header */
+
+.client-project-details-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.client-project-details-header h1 {
+    font-family: var(--font-heading);
+    font-size: 38px;
+    font-weight: 600;
+    margin: 7px 0 4px;
+}
+
+.client-project-details-header p {
+    color: var(--color-secondary);
+    font-size: 12px;
+    margin: 0;
+}
+
+/* Information Grid */
+
+.client-project-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 18px;
+}
+
+/* Detail Cards */
+
+.client-project-detail-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    padding: 22px;
+    margin-bottom: 18px;
+    min-width: 0;
+}
+
+.client-project-details-grid .client-project-detail-card {
+    margin-bottom: 0;
+}
+
+.client-project-detail-card h3 {
+    font-family: var(--font-heading);
+    font-size: 21px;
+    font-weight: 600;
+    margin: 0 0 20px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+/* Information List */
+
+.client-project-info-list {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.client-project-info-list > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.client-project-info-list span {
+    color: var(--color-secondary);
+    font-size: 11px;
+    flex-shrink: 0;
+}
+
+.client-project-info-list strong {
+    font-size: 11px;
+    font-weight: 600;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.client-project-total-value {
+    font-size: 14px !important;
+    color: #397047;
+}
+
+/* Wide Cards */
+
+.client-project-wide-card {
+    width: 100%;
+}
+
+.client-project-wide-card p {
+    color: var(--color-secondary);
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* Loading */
+
+.client-project-details-loading {
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    color: var(--color-secondary);
+    font-size: 12px;
+}
+
+.client-project-loading-spin {
+    animation: client-project-details-spin 1s linear infinite;
+}
+
+@keyframes client-project-details-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Error */
+
+.client-project-details-error {
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    color: var(--color-secondary);
+    font-size: 12px;
+}
+
+.client-project-details-error button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 4px;
+    background: var(--color-primary);
+    color: white;
+    font-family: var(--font-body);
+    font-size: 11px;
+    cursor: pointer;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .client-project-details-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .client-project-details-header h1 {
+        font-size: 30px;
+    }
+
+    .client-project-detail-card {
+        padding: 17px;
+    }
+
+    .client-project-detail-card h3 {
+        font-size: 19px;
+    }
+
+    .client-project-info-list > div {
+        gap: 10px;
+    }
+
+    .client-project-info-list span,
+    .client-project-info-list strong {
+        font-size: 10px;
+    }
+}
+/* ==========================================
+   EDIT PROJECT BUTTON
+========================================== */
+
+.client-project-edit-btn {
+    padding: 11px 22px;
+    background: var(--color-primary);
+    color: #ffffff;
+    border: 1px solid var(--color-primary);
+    border-radius: 4px;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.client-project-edit-btn:hover {
+    background: transparent;
+    color: var(--color-primary);
+}
+
+
+/* ==========================================
+   EDIT PROJECT FORM
+========================================== */
+
+.client-project-edit-form {
+    width: 100%;
+    margin: 28px 0;
+    padding: 30px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+}
+
+.client-project-edit-form h2 {
+    margin: 0 0 25px;
+    color: var(--color-primary);
+    font-family: var(--font-heading);
+    font-size: 28px;
+    font-weight: 600;
+}
+
+
+/* ==========================================
+   FORM GRID
+========================================== */
+
+.client-project-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.client-project-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.client-project-form-group label {
+    color: var(--color-primary);
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.client-project-form-group input,
+.client-project-form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    background: #ffffff;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    color: var(--color-primary);
+    font-family: var(--font-body);
+    font-size: 13px;
+    outline: none;
+    transition: var(--transition);
+}
+
+.client-project-form-group input {
+    min-height: 44px;
+}
+
+.client-project-form-group textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.client-project-form-group input:focus,
+.client-project-form-group textarea:focus {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(182, 169, 149, 0.12);
+}
+
+
+/* ==========================================
+   FORM ACTIONS
+========================================== */
+
+.client-project-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid var(--color-border);
+}
+
+.client-project-form-actions button {
+    min-width: 120px;
+    padding: 12px 20px;
+    border: 1px solid var(--color-primary);
+    border-radius: 4px;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.client-project-form-actions button[type="button"] {
+    background: #ffffff;
+    color: var(--color-primary);
+}
+
+.client-project-form-actions button[type="button"]:hover {
+    background: #f2f0eb;
+}
+
+.client-project-form-actions button[type="submit"] {
+    background: var(--color-primary);
+    color: #ffffff;
+}
+
+.client-project-form-actions button[type="submit"]:hover {
+    background: #45453e;
+}
+
+.client-project-form-actions button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+
+/* ==========================================
+   ERROR MESSAGE
+========================================== */
+
+.client-project-form-error {
+    margin: 0 0 20px;
+    padding: 12px 15px;
+    background: #fff2f0;
+    border: 1px solid #f0c5bd;
+    border-radius: 4px;
+    color: #b42318;
+    font-family: var(--font-body);
+    font-size: 12px;
+}
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 768px) {
+    .client-project-edit-form {
+        padding: 22px 18px;
+    }
+
+    .client-project-form-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .client-project-details-header {
+        align-items: flex-start;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .client-project-edit-btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .client-project-edit-form h2 {
+        font-size: 24px;
+    }
+
+    .client-project-form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .client-project-form-actions button {
+        width: 100%;
+    }
+}
+
+/* ==========================================
+   HEADER ACTIONS
+========================================== */
+
+.client-project-header-actions {
+    display: flex;
+    align-items: flex-end;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+
+/* ==========================================
+   PROJECT STATUS CONTROL
+========================================== */
+
+.client-project-status-control {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 190px;
+}
+
+.client-project-status-control label {
+    color: var(--color-secondary);
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+}
+
+.client-project-status-control select {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 35px 10px 13px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    color: var(--color-primary);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+    transition: var(--transition);
+}
+
+.client-project-status-control select:focus {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(182, 169, 149, 0.12);
+}
+
+.client-project-status-control select:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.client-project-status-control span {
+    color: var(--color-secondary);
+    font-family: var(--font-body);
+    font-size: 11px;
+}
+
+
+/* ==========================================
+   STATUS ERROR
+========================================== */
+
+.client-project-status-error {
+    margin: 0;
+    color: #b42318;
+    font-family: var(--font-body);
+    font-size: 11px;
+}
+
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 768px) {
+    .client-project-header-actions {
+        width: 100%;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .client-project-status-control {
+        width: 100%;
+    }
+
+    .client-project-header-actions .client-project-edit-btn {
+        width: 100%;
+    }
+}
+
+/* ==========================================
+   CLIENT PROJECT DETAILS - DARK MODE
+========================================== */
+
+:root[data-theme="dark"] .client-project-details-page {
+    color: #eeece5;
+}
+
+:root[data-theme="dark"] .client-project-details-header h1,
+:root[data-theme="dark"] .client-project-detail-card h3,
+:root[data-theme="dark"] .client-project-edit-form h2 {
+    color: #eeece5;
+}
+
+:root[data-theme="dark"] .client-project-details-header p,
+:root[data-theme="dark"] .client-project-info-list span,
+:root[data-theme="dark"] .client-project-wide-card p {
+    color: #aaa69b;
+}
+
+/* DETAIL CARDS */
+
+:root[data-theme="dark"] .client-project-detail-card,
+:root[data-theme="dark"] .client-project-edit-form {
+    background: #22231f;
+    border-color: #383931;
+}
+
+:root[data-theme="dark"] .client-project-detail-card h3,
+:root[data-theme="dark"] .client-project-form-actions {
+    border-color: #383931;
+}
+
+:root[data-theme="dark"] .client-project-info-list strong {
+    color: #eeece5;
+}
+
+/* FORM */
+
+:root[data-theme="dark"] .client-project-form-group label {
+    color: #dedbd2;
+}
+
+:root[data-theme="dark"] .client-project-form-group input,
+:root[data-theme="dark"] .client-project-form-group textarea,
+:root[data-theme="dark"] .client-project-status-control select {
+    background: #292a25;
+    border-color: #45463d;
+    color: #eeece5;
+}
+
+:root[data-theme="dark"] .client-project-form-group input::placeholder,
+:root[data-theme="dark"] .client-project-form-group textarea::placeholder {
+    color: #99948a;
+}
+
+:root[data-theme="dark"] .client-project-form-group input:focus,
+:root[data-theme="dark"] .client-project-form-group textarea:focus,
+:root[data-theme="dark"] .client-project-status-control select:focus {
+    border-color: #b6a995;
+}
+
+/* BUTTONS */
+
+:root[data-theme="dark"] .client-project-back-btn,
+:root[data-theme="dark"] .client-project-form-actions button[type="button"] {
+    background: #292a25;
+    border-color: #45463d;
+    color: #eeece5;
+}
+
+:root[data-theme="dark"] .client-project-back-btn:hover {
+    background: #b6a995;
+    color: #20211d;
+}
+
+:root[data-theme="dark"] .client-project-edit-btn {
+    background: #b6a995;
+    border-color: #b6a995;
+    color: #20211d;
+}
+
+:root[data-theme="dark"] .client-project-edit-btn:hover {
+    background: transparent;
+    color: #b6a995;
+}
+
+:root[data-theme="dark"] .client-project-form-actions button[type="submit"] {
+    background: #b6a995;
+    border-color: #b6a995;
+    color: #20211d;
+}
+
+:root[data-theme="dark"] .client-project-form-actions button[type="button"]:hover {
+    background: #383931;
+}
+
+/* STATUS */
+
+:root[data-theme="dark"] .client-project-status-control label,
+:root[data-theme="dark"] .client-project-status-control span {
+    color: #aaa69b;
+}
+
+/* ERROR */
+
+:root[data-theme="dark"] .client-project-form-error {
+    background: #382321;
+    border-color: #70413b;
+    color: #f0aaa0;
+}

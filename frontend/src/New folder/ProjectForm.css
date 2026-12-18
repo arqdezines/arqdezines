@@ -1,0 +1,644 @@
+
+/* =========================================
+   PROJECT FORM OVERLAY
+========================================= */
+
+.project-form-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    overflow: hidden;
+
+    background: rgba(25, 23, 20, 0.55);
+}
+
+/* =========================================
+   PROJECT FORM MODAL
+========================================= */
+
+.project-form-modal {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    max-width: 760px;
+
+    height: 85vh;
+    max-height: calc(100dvh - 40px);
+    min-height: 0;
+
+    overflow: hidden;
+
+    border-radius: 6px;
+    background: #fff;
+
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.2);
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.project-form-header {
+    display: flex;
+    flex-shrink: 0;
+
+    justify-content: space-between;
+    align-items: flex-start;
+
+    gap: 20px;
+    padding: 25px 30px;
+
+    border-bottom: 1px solid #eee9e1;
+    background: #fff;
+}
+
+.project-form-eyebrow {
+    color: #9a8062;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+}
+
+.project-form-header h2 {
+    margin: 7px 0 4px;
+
+    color: #292722;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 30px;
+    font-weight: 500;
+}
+
+.project-form-header p {
+    margin: 0;
+    color: #898176;
+    font-size: 12px;
+}
+
+.project-form-close {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+
+    width: 36px;
+    height: 36px;
+
+    border: 1px solid #e9e3da;
+    border-radius: 4px;
+
+    background: #fff;
+    color: #625d55;
+
+    cursor: pointer;
+}
+
+.project-form-close:hover {
+    background: #f5f1eb;
+}
+
+/* =========================================
+   FORM LAYOUT
+========================================= */
+
+.project-form-modal > form {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* =========================================
+   SCROLLABLE FORM BODY
+========================================= */
+
+.project-form-body {
+    flex: 1 1 0;
+
+    height: 0;
+    min-height: 0;
+
+    padding: 25px 30px;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+
+    scrollbar-width: thin;
+    scrollbar-color: #c8bba9 #f5f1eb;
+}
+
+.project-form-body::-webkit-scrollbar {
+    width: 7px;
+}
+
+.project-form-body::-webkit-scrollbar-track {
+    background: #f5f1eb;
+}
+
+.project-form-body::-webkit-scrollbar-thumb {
+    border-radius: 10px;
+    background: #c8bba9;
+}
+
+/* =========================================
+   FORM SECTIONS
+========================================= */
+
+.project-form-section {
+    margin-bottom: 30px;
+}
+
+.project-form-section:last-child {
+    margin-bottom: 0;
+}
+
+.project-form-section h3 {
+    margin: 0 0 18px;
+    padding-bottom: 10px;
+
+    border-bottom: 1px solid #eee9e1;
+
+    color: #39352f;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* =========================================
+   FORM GRID
+========================================= */
+
+.project-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.project-form-field {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+    min-width: 0;
+}
+
+.project-form-field.full-width {
+    grid-column: 1 / -1;
+}
+
+/* =========================================
+   LABELS
+========================================= */
+
+.project-form-field label {
+    color: #625d55;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* =========================================
+   INPUTS, SELECTS AND TEXTAREAS
+========================================= */
+
+.project-form-field input,
+.project-form-field select,
+.project-form-field textarea {
+    width: 100%;
+    padding: 11px 12px;
+
+    border: 1px solid #e5dfd6;
+    border-radius: 4px;
+
+    outline: none;
+
+    background: #fff;
+    color: #39352f;
+
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.project-form-field input,
+.project-form-field select {
+    min-height: 42px;
+}
+
+.project-form-field textarea {
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.project-form-field input:focus,
+.project-form-field select:focus,
+.project-form-field textarea:focus {
+    border-color: #9a8062;
+}
+
+.project-form-field small {
+    color: #969087;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+/* =========================================
+   COVER IMAGE PREVIEW
+========================================= */
+
+.project-cover-preview {
+    grid-column: 1 / -1;
+
+    width: 180px;
+    height: 110px;
+
+    overflow: hidden;
+
+    border: 1px solid #e9e3da;
+    border-radius: 4px;
+
+    background: #f5f1eb;
+}
+
+.project-cover-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* =========================================
+   CHECKBOX OPTIONS
+========================================= */
+
+.project-form-options {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 22px;
+    margin-top: 22px;
+}
+
+.project-form-options label {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 10px;
+    cursor: pointer;
+}
+
+.project-form-options input {
+    width: 15px;
+    height: 15px;
+
+    margin-top: 2px;
+
+    accent-color: #80694f;
+}
+
+.project-form-options strong,
+.project-form-options small {
+    display: block;
+}
+
+.project-form-options strong {
+    color: #39352f;
+    font-size: 11px;
+}
+
+.project-form-options small {
+    margin-top: 4px;
+    color: #898176;
+    font-size: 10px;
+}
+
+/* =========================================
+   ERROR MESSAGE
+========================================= */
+
+.project-form-error {
+    margin-bottom: 20px;
+    padding: 12px 14px;
+
+    border-radius: 4px;
+
+    background: #fbefed;
+    color: #a33f35;
+
+    font-size: 12px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.project-form-footer {
+    display: flex;
+    flex-shrink: 0;
+
+    justify-content: flex-end;
+    gap: 10px;
+
+    padding: 17px 30px;
+
+    border-top: 1px solid #eee9e1;
+
+    background: #faf9f6;
+}
+
+.project-form-footer button {
+    min-height: 40px;
+    padding: 0 18px;
+
+    border-radius: 4px;
+
+    font-family: inherit;
+    font-size: 11px;
+
+    cursor: pointer;
+}
+
+.project-form-cancel {
+    border: 1px solid #ded8ce;
+
+    background: #fff;
+    color: #625d55;
+}
+
+.project-form-submit {
+    border: 1px solid #39352f;
+
+    background: #39352f;
+    color: #fff;
+}
+
+.project-form-footer button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 600px) {
+
+    .project-form-overlay {
+        padding: 10px;
+    }
+
+    .project-form-modal {
+        height: 90vh;
+        max-height: calc(100dvh - 20px);
+    }
+
+    .project-form-header {
+        padding: 20px;
+    }
+
+    .project-form-header h2 {
+        font-size: 26px;
+    }
+
+    .project-form-body {
+        padding: 20px;
+    }
+
+    .project-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-form-field.full-width {
+        grid-column: auto;
+    }
+
+    .project-form-footer {
+        padding: 14px 20px;
+    }
+
+    .project-form-options {
+        flex-direction: column;
+        gap: 16px;
+    }
+}
+
+/* Media Library Picker */
+
+.project-media-picker-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+    padding: 9px 13px;
+    border: 1px solid #d9cbb8;
+    border-radius: 4px;
+    background: #f7f4ef;
+    color: #69553c;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.project-media-picker-btn:hover {
+    background: #eee7dc;
+    border-color: #a18a6a;
+}
+
+.project-media-picker-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(20, 19, 17, 0.72);
+}
+
+.project-media-picker-modal {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 950px;
+    max-height: 85vh;
+    padding: 24px;
+    overflow: hidden;
+    background: #fff;
+    border-radius: 7px;
+    box-shadow: 0 15px 60px rgba(0, 0, 0, 0.2);
+}
+
+.project-media-picker-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.project-media-picker-header h3 {
+    margin: 0 0 5px;
+    font-size: 21px;
+}
+
+.project-media-picker-header p {
+    margin: 0;
+    color: #888;
+    font-size: 12px;
+}
+
+.project-media-picker-header > button {
+    display: flex;
+    padding: 7px;
+    border: none;
+    border-radius: 4px;
+    background: #f2f0eb;
+    cursor: pointer;
+}
+
+.project-media-picker-toolbar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.project-media-picker-search {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex: 1;
+    padding: 10px 12px;
+    border: 1px solid #e7e2d9;
+    border-radius: 4px;
+    color: #888;
+}
+
+.project-media-picker-search input {
+    width: 100%;
+    border: none;
+    outline: none;
+    font-size: 13px;
+}
+
+.project-media-picker-toolbar select {
+    min-width: 160px;
+    padding: 10px;
+    border: 1px solid #e7e2d9;
+    border-radius: 4px;
+    background: #fff;
+}
+
+.project-media-picker-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    overflow-y: auto;
+    padding: 2px 4px 10px 2px;
+}
+
+.project-media-picker-item {
+    position: relative;
+    min-width: 0;
+    padding: 0;
+    overflow: hidden;
+    text-align: left;
+    background: #fff;
+    border: 1px solid #e8e4dc;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.project-media-picker-item:hover {
+    border-color: #9b8566;
+    transform: translateY(-2px);
+}
+
+.project-media-picker-item img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background: #f2f0eb;
+}
+
+.project-media-picker-item > span {
+    display: block;
+    padding: 10px;
+}
+
+.project-media-picker-item strong,
+.project-media-picker-item small {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.project-media-picker-item strong {
+    color: #393630;
+    font-size: 11px;
+    margin-bottom: 5px;
+}
+
+.project-media-picker-item small {
+    color: #89847a;
+    font-size: 10px;
+}
+
+.project-media-picker-select {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+    background: #302e29;
+    color: #fff;
+    opacity: 0;
+    transition: 0.2s ease;
+}
+
+.project-media-picker-item:hover .project-media-picker-select {
+    opacity: 1;
+}
+
+.project-media-picker-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+    color: #888;
+    font-size: 13px;
+    text-align: center;
+}
+
+@media (max-width: 700px) {
+    .project-media-picker-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .project-media-picker-toolbar {
+        flex-direction: column;
+    }
+
+    .project-media-picker-toolbar select {
+        width: 100%;
+    }
+
+    .project-media-picker-modal {
+        padding: 15px;
+    }
+}
+

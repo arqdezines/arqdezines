@@ -1,0 +1,13 @@
+.auth-loading {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+    background: #f6f5f1;
+    color: #555248;
+    font-family: "Manrope", sans-serif;
+    font-size: 13px;
+    text-align: center;
+}

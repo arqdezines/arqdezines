@@ -1,0 +1,901 @@
+
+.quotation-details-page {
+    width: 100%;
+    color: var(--color-primary);
+    padding-bottom: 35px;
+}
+
+.qd-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.qd-back-btn,
+.qd-print-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 15px;
+    border-radius: 4px;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.qd-back-btn {
+    border: 1px solid var(--color-border);
+    background: white;
+    color: var(--color-primary);
+}
+
+.qd-print-btn {
+    border: none;
+    background: var(--color-primary);
+    color: white;
+}
+
+.qd-print-btn:hover {
+    background: #45453e;
+}
+
+.qd-document {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 55px 60px;
+    background: #fff;
+    border: 1px solid var(--color-border);
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.035);
+}
+
+.qd-document-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 25px;
+}
+
+.qd-company h1 {
+    font-family: var(--font-heading);
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+.qd-company > p {
+    margin: 5px 0 18px;
+    color: var(--color-secondary);
+    font-size: 8px;
+    letter-spacing: 1.3px;
+}
+
+.qd-company-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    color: var(--color-secondary);
+    font-size: 10px;
+}
+
+.qd-document-title {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+.qd-document-title > span:first-child {
+    color: var(--color-secondary);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.qd-document-title h2 {
+    font-family: var(--font-heading);
+    font-size: 31px;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+.qd-document-title > strong {
+    font-size: 11px;
+}
+
+.qd-status {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.qd-status-draft {
+    background: #f0eee9;
+    color: #68645c;
+}
+
+.qd-status-sent {
+    background: #e9eff8;
+    color: #45658f;
+}
+
+.qd-status-accepted {
+    background: #e8f2e9;
+    color: #397047;
+}
+
+.qd-status-rejected {
+    background: #f8eaea;
+    color: #a24c4c;
+}
+
+.qd-status-expired {
+    background: #f5eee2;
+    color: #98733b;
+}
+
+.qd-document-divider {
+    height: 2px;
+    background: var(--color-primary);
+    margin: 28px 0;
+}
+
+.qd-label {
+    display: block;
+    margin-bottom: 14px;
+    color: var(--color-secondary);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.qd-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    margin-bottom: 32px;
+}
+
+.qd-info-block h3 {
+    font-family: var(--font-heading);
+    font-size: 23px;
+    margin: 0 0 8px;
+}
+
+.qd-info-block p {
+    margin: 5px 0;
+    color: var(--color-secondary);
+    font-size: 11px;
+}
+
+.qd-info-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 13px;
+}
+
+.qd-info-right > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+}
+
+.qd-info-right .qd-label {
+    margin: 0;
+}
+
+.qd-info-right strong {
+    font-size: 11px;
+}
+
+.qd-project-info {
+    padding: 20px;
+    margin-bottom: 30px;
+    background: #f8f7f4;
+    border: 1px solid var(--color-border);
+}
+
+.qd-project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.qd-project-grid > div,
+.qd-bank-grid > div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.qd-project-grid span,
+.qd-bank-grid span {
+    color: var(--color-secondary);
+    font-size: 10px;
+}
+
+.qd-project-grid strong,
+.qd-bank-grid strong {
+    font-size: 11px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.qd-project-description {
+    margin: 18px 0 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--color-border);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.qd-items-section {
+    margin-bottom: 25px;
+}
+
+.qd-items-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.qd-items-table thead {
+    background: var(--color-primary);
+    color: white;
+}
+
+.qd-items-table th {
+    padding: 13px 10px;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+}
+
+.qd-items-table td {
+    padding: 14px 10px;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 10px;
+}
+
+.qd-item-description {
+    font-weight: 600;
+}
+
+.qd-text-right {
+    text-align: right;
+}
+
+.qd-totals-section {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 25px;
+}
+
+.qd-totals {
+    width: 340px;
+}
+
+.qd-totals > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 11px;
+}
+
+.qd-totals span {
+    color: var(--color-secondary);
+}
+
+.qd-totals strong {
+    font-weight: 600;
+    text-align: right;
+}
+
+.qd-grand-total {
+    margin-top: 7px;
+    padding: 15px 12px !important;
+    background: var(--color-primary);
+    border: none !important;
+    color: white;
+}
+
+.qd-grand-total span,
+.qd-grand-total strong {
+    color: white;
+    font-weight: 700;
+}
+
+.qd-grand-total strong {
+    font-size: 15px;
+}
+
+.qd-amount-words {
+    padding: 17px 20px;
+    margin-bottom: 28px;
+    background: #f8f7f4;
+    border: 1px solid var(--color-border);
+}
+
+.qd-amount-words > strong {
+    display: block;
+    font-size: 17px;
+    margin-bottom: 7px;
+}
+
+.qd-amount-words p {
+    margin: 0;
+    color: var(--color-secondary);
+    font-size: 10px;
+}
+
+.qd-bank-section {
+    padding-bottom: 25px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.qd-bank-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.qd-terms-section p {
+    white-space: pre-line;
+    color: var(--color-secondary);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.qd-signature-section {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 45px;
+}
+
+.qd-signature-section > div {
+    width: 190px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.qd-signature-section span {
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.qd-signature-line {
+    height: 35px;
+    border-bottom: 1px solid var(--color-primary);
+}
+
+.qd-signature-section strong {
+    font-size: 10px;
+}
+
+.qd-document-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 45px;
+    padding-top: 15px;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-secondary);
+    font-size: 9px;
+}
+
+.qd-document-footer strong {
+    color: var(--color-primary);
+}
+
+.qd-management {
+    max-width: 1000px;
+    margin: 22px auto 0;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 5px;
+}
+
+.qd-management h3 {
+    margin: 0 0 6px;
+    font-family: var(--font-heading);
+    font-size: 20px;
+}
+
+.qd-management p {
+    margin: 0;
+    color: var(--color-secondary);
+    font-size: 11px;
+}
+
+.qd-management-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.qd-management-actions button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 14px;
+    border: none;
+    border-radius: 4px;
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.qd-management-actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.qd-action-send {
+    background: var(--color-primary);
+    color: white;
+}
+
+.qd-action-accept {
+    background: #e8f2e9;
+    color: #397047;
+}
+
+.qd-action-reject {
+    background: #f8eaea;
+    color: #a24c4c;
+}
+
+.qd-final-message {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--color-secondary);
+    font-size: 11px;
+}
+
+.qd-alert {
+    max-width: 1000px;
+    margin: 0 auto 15px;
+    padding: 12px 15px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.qd-alert-error {
+    background: #fbefed;
+    color: #a14c43;
+    border: 1px solid #e5c6c3;
+}
+
+.qd-alert-success {
+    background: #e8f2e9;
+    color: #397047;
+    border: 1px solid #c8dfcb;
+}
+
+.qd-state {
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--color-secondary);
+    font-size: 12px;
+}
+
+.qd-state button {
+    padding: 10px 16px;
+    border: none;
+    background: var(--color-primary);
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.qd-spin {
+    animation: qd-rotate 1s linear infinite;
+}
+
+@keyframes qd-rotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 700px) {
+    .qd-document {
+        padding: 28px 20px;
+    }
+
+    .qd-document-header {
+        flex-direction: column;
+    }
+
+    .qd-document-title {
+        align-items: flex-start;
+    }
+
+    .qd-info-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .qd-info-right {
+        align-items: flex-start;
+    }
+
+    .qd-info-right > div {
+        align-items: flex-start;
+    }
+
+    .qd-project-grid,
+    .qd-bank-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .qd-items-section {
+        overflow-x: auto;
+    }
+
+    .qd-items-table {
+        min-width: 600px;
+    }
+
+    .qd-totals {
+        width: 100%;
+    }
+
+    .qd-management {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .qd-page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+
+/* =========================================
+   PROFESSIONAL A4 QUOTATION PRINT
+========================================= */
+
+@media print {
+
+    @page {
+        size: A4 portrait;
+        margin: 0;
+    }
+
+    html,
+    body,
+    #root {
+        width: 100% !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+    }
+
+    /* Hide entire admin panel and application UI */
+
+    body * {
+        visibility: hidden !important;
+    }
+
+    /* Show only quotation document */
+
+    .qd-document,
+    .qd-document * {
+        visibility: visible !important;
+    }
+
+    .qd-document {
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+
+        width: 100% !important;
+        max-width: none !important;
+
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 9mm 11mm !important;
+
+        border: none !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+
+        box-sizing: border-box !important;
+
+        color: #292925 !important;
+
+        font-size: 9px !important;
+    }
+
+    /* Compact company header */
+
+    .qd-document-header {
+        gap: 15px !important;
+        margin-bottom: 0 !important;
+    }
+
+    .qd-company h1 {
+        font-size: 27px !important;
+    }
+
+    .qd-company > p {
+        margin: 3px 0 9px !important;
+        font-size: 7px !important;
+    }
+
+    .qd-company-contact {
+        gap: 3px !important;
+        font-size: 8px !important;
+    }
+
+    .qd-document-title h2 {
+        font-size: 25px !important;
+    }
+
+    .qd-document-title {
+        gap: 5px !important;
+    }
+
+    .qd-document-divider {
+        margin: 13px 0 !important;
+    }
+
+    /* Compact information section */
+
+    .qd-label {
+        margin-bottom: 8px !important;
+        font-size: 8px !important;
+    }
+
+    .qd-info-grid {
+        gap: 20px !important;
+        margin-bottom: 15px !important;
+    }
+
+    .qd-info-block h3 {
+        font-size: 19px !important;
+        margin-bottom: 5px !important;
+    }
+
+    .qd-info-block p {
+        margin: 3px 0 !important;
+        font-size: 9px !important;
+    }
+
+    .qd-info-right {
+        gap: 8px !important;
+    }
+
+    .qd-info-right strong {
+        font-size: 9px !important;
+    }
+
+    /* Project information */
+
+    .qd-project-info {
+        padding: 12px !important;
+        margin-bottom: 16px !important;
+        background: #f8f7f4 !important;
+        break-inside: avoid;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .qd-project-grid {
+        gap: 12px !important;
+    }
+
+    .qd-project-grid span,
+    .qd-project-grid strong {
+        font-size: 9px !important;
+    }
+
+    .qd-project-description {
+        margin-top: 10px !important;
+        padding-top: 8px !important;
+        font-size: 9px !important;
+    }
+
+    /* Item table */
+
+    .qd-items-section {
+        margin-bottom: 15px !important;
+    }
+
+    .qd-items-table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+    }
+
+    .qd-items-table thead {
+        display: table-header-group !important;
+        background: #292925 !important;
+        color: #ffffff !important;
+
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .qd-items-table th {
+        padding: 9px 7px !important;
+        font-size: 8px !important;
+    }
+
+    .qd-items-table td {
+        padding: 9px 7px !important;
+        font-size: 9px !important;
+        border-bottom: 1px solid #e7e4dc !important;
+    }
+
+    .qd-items-table tr {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    /* Pricing section */
+
+    .qd-totals-section {
+        margin-bottom: 13px !important;
+    }
+
+    .qd-totals {
+        width: 300px !important;
+        max-width: 100% !important;
+    }
+
+    .qd-totals > div {
+        padding: 6px 0 !important;
+        font-size: 9px !important;
+    }
+
+    .qd-grand-total {
+        padding: 10px !important;
+        background: #292925 !important;
+        color: #ffffff !important;
+
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .qd-grand-total span,
+    .qd-grand-total strong {
+        color: #ffffff !important;
+    }
+
+    .qd-grand-total strong {
+        font-size: 13px !important;
+    }
+
+    /* Amount */
+
+    .qd-amount-words {
+        padding: 11px 13px !important;
+        margin-bottom: 15px !important;
+        background: #f8f7f4 !important;
+
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .qd-amount-words > strong {
+        font-size: 14px !important;
+        margin-bottom: 4px !important;
+    }
+
+    .qd-amount-words p {
+        font-size: 8px !important;
+    }
+
+    /* Bank details */
+
+    .qd-bank-section {
+        padding-bottom: 13px !important;
+        margin-bottom: 13px !important;
+    }
+
+    .qd-bank-grid {
+        gap: 11px !important;
+    }
+
+    .qd-bank-grid span {
+        font-size: 8px !important;
+    }
+
+    .qd-bank-grid strong {
+        font-size: 9px !important;
+    }
+
+    /* Terms */
+
+    .qd-terms-section p {
+        font-size: 9px !important;
+        line-height: 1.5 !important;
+        margin: 5px 0 !important;
+    }
+
+    /* Signature */
+
+    .qd-signature-section {
+        margin-top: 22px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    .qd-signature-section > div {
+        width: 170px !important;
+        gap: 6px !important;
+    }
+
+    .qd-signature-line {
+        height: 24px !important;
+    }
+
+    /* Footer */
+
+    .qd-document-footer {
+        margin-top: 22px !important;
+        padding-top: 9px !important;
+        font-size: 8px !important;
+        break-inside: avoid !important;
+    }
+
+    /* Prevent unwanted splitting */
+
+    .qd-document-header,
+    .qd-info-grid,
+    .qd-project-info,
+    .qd-totals-section,
+    .qd-amount-words,
+    .qd-bank-section,
+    .qd-terms-section,
+    .qd-signature-section,
+    .qd-document-footer {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    /* Remove interactive elements */
+
+    .no-print,
+    .qd-management,
+    .qd-page-header,
+    .qd-alert {
+        display: none !important;
+    }
+
+    /* Preserve document colors */
+
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+}
+

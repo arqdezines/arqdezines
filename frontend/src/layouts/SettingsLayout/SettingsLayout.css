@@ -1,0 +1,189 @@
+
+.settings-layout {
+    width: 100%;
+    max-width: 100%;
+    padding: 28px;
+    color: var(--color-primary);
+    box-sizing: border-box;
+}
+
+.settings-heading {
+    margin-bottom: 28px;
+}
+
+.settings-heading span {
+    display: block;
+    color: var(--color-secondary);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 7px;
+}
+
+.settings-heading h1 {
+    font-family: var(--font-heading);
+    font-size: 34px;
+    font-weight: 600;
+    margin: 0 0 6px;
+}
+
+.settings-heading p {
+    color: var(--color-secondary);
+    font-size: 13px;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.settings-body {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.settings-sidebar {
+    min-width: 0;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    padding: 20px 14px;
+    box-sizing: border-box;
+}
+
+.settings-nav-section {
+    margin-bottom: 25px;
+}
+
+.settings-nav-section:last-child {
+    margin-bottom: 0;
+}
+
+.settings-nav-section h3 {
+    color: var(--color-secondary);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 0 10px;
+    margin: 0 0 10px;
+}
+
+.settings-nav-section nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.settings-nav-section nav a {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+    padding: 11px 10px;
+    color: var(--color-secondary);
+    text-decoration: none;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    transition: var(--transition);
+    overflow-wrap: anywhere;
+}
+
+.settings-nav-section nav a svg {
+    flex-shrink: 0;
+}
+
+.settings-nav-section nav a:hover {
+    background: var(--color-background);
+    color: var(--color-primary);
+}
+
+.settings-nav-section nav a.active {
+    background: #f0eee9;
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+.settings-nav-section nav a.active svg {
+    color: var(--color-primary);
+}
+
+.settings-content {
+    min-width: 0;
+    width: 100%;
+}
+
+/* Tablet */
+@media (max-width: 1100px) {
+    .settings-body {
+        grid-template-columns: 210px minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .settings-layout {
+        padding: 24px;
+    }
+}
+
+/* Small tablet */
+@media (max-width: 900px) {
+    .settings-body {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .settings-sidebar {
+        padding: 16px;
+    }
+
+    .settings-nav-section nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    .settings-nav-section {
+        margin-bottom: 18px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .settings-layout {
+        padding: 18px 14px;
+    }
+
+    .settings-heading {
+        margin-bottom: 20px;
+    }
+
+    .settings-heading h1 {
+        font-size: 27px;
+    }
+
+    .settings-heading p {
+        font-size: 12px;
+    }
+
+    .settings-sidebar {
+        padding: 12px;
+    }
+
+    .settings-nav-section nav {
+        grid-template-columns: 1fr;
+    }
+
+    .settings-nav-section nav a {
+        padding: 12px 10px;
+        font-size: 12px;
+    }
+}
+
+/* Very small mobile */
+@media (max-width: 360px) {
+    .settings-layout {
+        padding: 15px 10px;
+    }
+
+    .settings-heading h1 {
+        font-size: 24px;
+    }
+}

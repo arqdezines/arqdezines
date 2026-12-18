@@ -1,0 +1,1689 @@
+
+.invoice-details-page {
+    width: 100%;
+    color: var(--color-primary);
+    padding-bottom: 35px;
+}
+
+/* PAGE HEADER */
+
+.invd-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.invd-back-btn,
+.invd-print-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 15px;
+    border-radius: 4px;
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.invd-back-btn {
+    border: 1px solid var(--color-border);
+    background: white;
+    color: var(--color-primary);
+}
+
+.invd-print-btn {
+    border: none;
+    background: var(--color-primary);
+    color: white;
+}
+
+.invd-print-btn:hover {
+    background: #45453e;
+}
+
+/* DOCUMENT */
+
+.invd-document {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 55px 60px;
+    background: #fff;
+    border: 1px solid var(--color-border);
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.035);
+}
+
+.invd-document-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 25px;
+}
+
+.invd-company h1 {
+    font-family: var(--font-heading);
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+.invd-company > p {
+    margin: 5px 0 18px;
+    color: var(--color-secondary);
+    font-size: 8px;
+    letter-spacing: 1.3px;
+}
+
+.invd-company-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    color: var(--color-secondary);
+    font-size: 10px;
+}
+
+.invd-document-title {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+.invd-document-title > span:first-child {
+    color: var(--color-secondary);
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+.invd-document-title h2 {
+    font-family: var(--font-heading);
+    font-size: 31px;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+.invd-document-title > strong {
+    font-size: 11px;
+}
+
+.invd-invoice-type {
+    color: var(--color-secondary);
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.invd-status {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.invd-status-draft {
+    background: #f0eee9;
+    color: #68645c;
+}
+
+.invd-status-issued {
+    background: #e8f2e9;
+    color: #397047;
+}
+
+.invd-status-cancelled {
+    background: #f8eaea;
+    color: #a24c4c;
+}
+
+.invd-divider {
+    height: 2px;
+    background: var(--color-primary);
+    margin: 28px 0;
+}
+
+/* COMMON LABEL */
+
+.invd-label {
+    display: block;
+    margin-bottom: 14px;
+    color: var(--color-secondary);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+/* CUSTOMER INFORMATION */
+
+.invd-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    margin-bottom: 32px;
+}
+
+.invd-info-block h3 {
+    font-family: var(--font-heading);
+    font-size: 23px;
+    margin: 0 0 8px;
+}
+
+.invd-info-block p {
+    margin: 5px 0;
+    color: var(--color-secondary);
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.invd-info-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 13px;
+}
+
+.invd-info-right > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+}
+
+.invd-info-right .invd-label {
+    margin: 0;
+}
+
+.invd-info-right strong {
+    font-size: 11px;
+}
+
+.invd-payment-status {
+    text-transform: capitalize;
+}
+
+.invd-payment-unpaid {
+    color: #a24c4c;
+}
+
+.invd-payment-partially-paid {
+    color: #98733b;
+}
+
+.invd-payment-paid {
+    color: #397047;
+}
+
+/* PROJECT INFORMATION */
+
+.invd-project-info {
+    padding: 20px;
+    margin-bottom: 30px;
+    background: #f8f7f4;
+    border: 1px solid var(--color-border);
+}
+
+.invd-project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.invd-project-grid > div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.invd-project-grid span {
+    color: var(--color-secondary);
+    font-size: 10px;
+}
+
+.invd-project-grid strong {
+    font-size: 11px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    text-transform: capitalize;
+}
+
+/* ITEMS TABLE */
+
+.invd-items-section {
+    margin-bottom: 25px;
+}
+
+.invd-items-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.invd-items-table thead {
+    background: var(--color-primary);
+    color: white;
+}
+
+.invd-items-table th {
+    padding: 13px 10px;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+}
+
+.invd-items-table td {
+    padding: 14px 10px;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 10px;
+}
+
+.invd-item-description {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.invd-text-right {
+    text-align: right;
+}
+
+/* TOTALS */
+
+.invd-totals-section {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 25px;
+}
+
+.invd-totals {
+    width: 340px;
+    max-width: 100%;
+}
+
+.invd-totals > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 11px;
+}
+
+.invd-totals span {
+    color: var(--color-secondary);
+}
+
+.invd-totals strong {
+    font-weight: 600;
+    text-align: right;
+}
+
+.invd-grand-total {
+    margin-top: 7px;
+    padding: 15px 12px !important;
+    background: var(--color-primary);
+    border: none !important;
+    color: white;
+}
+
+.invd-grand-total span,
+.invd-grand-total strong {
+    color: white;
+    font-weight: 700;
+}
+
+.invd-grand-total strong {
+    font-size: 15px;
+}
+
+.invd-balance {
+    margin-top: 5px;
+    padding: 12px !important;
+    background: #f8f7f4;
+    border: 1px solid var(--color-border) !important;
+}
+
+.invd-balance strong {
+    font-size: 13px;
+}
+
+/* AMOUNT IN WORDS */
+
+.invd-amount-words {
+    padding: 17px 20px;
+    margin-bottom: 28px;
+    background: #f8f7f4;
+    border: 1px solid var(--color-border);
+}
+
+.invd-amount-words > strong {
+    display: block;
+    font-size: 17px;
+    margin-bottom: 7px;
+}
+
+.invd-amount-words p {
+    margin: 0;
+    color: var(--color-secondary);
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+/* NOTES AND TERMS */
+
+.invd-notes-section {
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.invd-notes-section p,
+.invd-terms-section p {
+    white-space: pre-line;
+    color: var(--color-secondary);
+    font-size: 11px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+/* SIGNATURE */
+
+.invd-signature-section {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 45px;
+}
+
+.invd-signature-section > div {
+    width: 190px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.invd-signature-section span {
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.invd-signature-line {
+    height: 35px;
+    border-bottom: 1px solid var(--color-primary);
+}
+
+.invd-signature-section strong {
+    font-size: 10px;
+}
+
+/* FOOTER */
+
+.invd-document-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 45px;
+    padding-top: 15px;
+    border-top: 1px solid var(--color-border);
+    color: var(--color-secondary);
+    font-size: 9px;
+}
+
+.invd-document-footer strong {
+    color: var(--color-primary);
+}
+
+/* MANAGEMENT */
+
+.invd-management {
+    max-width: 1000px;
+    margin: 22px auto 0;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 5px;
+}
+
+.invd-management h3 {
+    margin: 0 0 6px;
+    font-family: var(--font-heading);
+    font-size: 20px;
+}
+
+.invd-management p {
+    margin: 0;
+    color: var(--color-secondary);
+    font-size: 11px;
+}
+
+.invd-management-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.invd-management-actions button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 14px;
+    border: none;
+    border-radius: 4px;
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.invd-management-actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.invd-action-issue {
+    background: var(--color-primary);
+    color: white;
+}
+
+.invd-action-cancel {
+    background: #f8eaea;
+    color: #a24c4c;
+}
+
+.invd-final-message {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--color-secondary);
+    font-size: 11px;
+}
+
+/* ALERTS */
+
+.invd-alert {
+    max-width: 1000px;
+    margin: 0 auto 15px;
+    padding: 12px 15px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.invd-alert-error {
+    background: #fbefed;
+    color: #a14c43;
+    border: 1px solid #e5c6c3;
+}
+
+.invd-alert-success {
+    background: #e8f2e9;
+    color: #397047;
+    border: 1px solid #c8dfcb;
+}
+
+/* LOADING AND ERROR */
+
+.invd-state {
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--color-secondary);
+    font-size: 12px;
+}
+
+.invd-state button {
+    padding: 10px 16px;
+    border: none;
+    background: var(--color-primary);
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.invd-spin {
+    animation: invd-rotate 1s linear infinite;
+}
+
+@keyframes invd-rotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+    .invd-document {
+        padding: 28px 20px;
+    }
+
+    .invd-document-header {
+        flex-direction: column;
+    }
+
+    .invd-document-title {
+        align-items: flex-start;
+    }
+
+    .invd-info-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .invd-info-right {
+        align-items: flex-start;
+    }
+
+    .invd-info-right > div {
+        align-items: flex-start;
+    }
+
+    .invd-project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .invd-items-section {
+        overflow-x: auto;
+    }
+
+    .invd-items-table {
+        min-width: 600px;
+    }
+
+    .invd-totals {
+        width: 100%;
+    }
+
+    .invd-management {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .invd-page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* A4 PRINT */
+
+@media print {
+    @page {
+        size: A4 portrait;
+        margin: 0;
+    }
+
+    html,
+    body,
+    #root {
+        width: 100% !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+    }
+
+    body * {
+        visibility: hidden !important;
+    }
+
+    .invd-document,
+    .invd-document * {
+        visibility: visible !important;
+    }
+
+    .invd-document {
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100% !important;
+        max-width: none !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 9mm 11mm !important;
+        border: none !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+        box-sizing: border-box !important;
+        color: #292925 !important;
+        font-size: 9px !important;
+    }
+
+    .invd-document-header {
+        gap: 15px !important;
+    }
+
+    .invd-company h1 {
+        font-size: 27px !important;
+    }
+
+    .invd-company > p {
+        margin: 3px 0 9px !important;
+        font-size: 7px !important;
+    }
+
+    .invd-company-contact {
+        gap: 3px !important;
+        font-size: 8px !important;
+    }
+
+    .invd-document-title h2 {
+        font-size: 25px !important;
+    }
+
+    .invd-document-title {
+        gap: 5px !important;
+    }
+
+    .invd-divider {
+        margin: 13px 0 !important;
+    }
+
+    .invd-label {
+        margin-bottom: 8px !important;
+        font-size: 8px !important;
+    }
+
+    .invd-info-grid {
+        gap: 20px !important;
+        margin-bottom: 15px !important;
+    }
+
+    .invd-info-block h3 {
+        font-size: 19px !important;
+        margin-bottom: 5px !important;
+    }
+
+    .invd-info-block p {
+        margin: 3px 0 !important;
+        font-size: 9px !important;
+    }
+
+    .invd-info-right {
+        gap: 8px !important;
+    }
+
+    .invd-info-right strong {
+        font-size: 9px !important;
+    }
+
+    .invd-project-info {
+        padding: 12px !important;
+        margin-bottom: 16px !important;
+        background: #f8f7f4 !important;
+        break-inside: avoid;
+    }
+
+    .invd-project-grid {
+        gap: 12px !important;
+    }
+
+    .invd-project-grid span,
+    .invd-project-grid strong {
+        font-size: 9px !important;
+    }
+
+    .invd-items-section {
+        margin-bottom: 15px !important;
+    }
+
+    .invd-items-table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+    }
+
+    .invd-items-table thead {
+        display: table-header-group !important;
+        background: #292925 !important;
+        color: #ffffff !important;
+    }
+
+    .invd-items-table th {
+        padding: 9px 7px !important;
+        font-size: 8px !important;
+    }
+
+    .invd-items-table td {
+        padding: 9px 7px !important;
+        font-size: 9px !important;
+        border-bottom: 1px solid #e7e4dc !important;
+    }
+
+    .invd-items-table tr {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    .invd-totals-section {
+        margin-bottom: 13px !important;
+    }
+
+    .invd-totals {
+        width: 300px !important;
+        max-width: 100% !important;
+    }
+
+    .invd-totals > div {
+        padding: 6px 0 !important;
+        font-size: 9px !important;
+    }
+
+    .invd-grand-total {
+        padding: 10px !important;
+        background: #292925 !important;
+        color: #ffffff !important;
+    }
+
+    .invd-grand-total span,
+    .invd-grand-total strong {
+        color: #ffffff !important;
+    }
+
+    .invd-grand-total strong {
+        font-size: 13px !important;
+    }
+
+    .invd-balance {
+        padding: 8px !important;
+    }
+
+    .invd-amount-words {
+        padding: 11px 13px !important;
+        margin-bottom: 15px !important;
+        background: #f8f7f4 !important;
+    }
+
+    .invd-amount-words > strong {
+        font-size: 14px !important;
+        margin-bottom: 4px !important;
+    }
+
+    .invd-amount-words p {
+        font-size: 8px !important;
+    }
+
+    .invd-notes-section {
+        padding-bottom: 10px !important;
+        margin-bottom: 10px !important;
+    }
+
+    .invd-notes-section p,
+    .invd-terms-section p {
+        font-size: 9px !important;
+        line-height: 1.5 !important;
+        margin: 5px 0 !important;
+    }
+
+    .invd-signature-section {
+        margin-top: 22px !important;
+        break-inside: avoid !important;
+    }
+
+    .invd-signature-section > div {
+        width: 170px !important;
+        gap: 6px !important;
+    }
+
+    .invd-signature-line {
+        height: 24px !important;
+    }
+
+    .invd-document-footer {
+        margin-top: 22px !important;
+        padding-top: 9px !important;
+        font-size: 8px !important;
+        break-inside: avoid !important;
+    }
+
+    .no-print,
+    .invd-management,
+    .invd-page-header,
+    .invd-alert {
+        display: none !important;
+    }
+
+    .invd-document-header,
+    .invd-info-grid,
+    .invd-project-info,
+    .invd-totals-section,
+    .invd-amount-words,
+    .invd-notes-section,
+    .invd-terms-section,
+    .invd-signature-section,
+    .invd-document-footer {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+}
+/* Record Payment Button */
+.invoice-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 6px;
+    background: var(--color-primary);
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.invoice-action-btn:hover {
+    background: #44443e;
+}
+
+/* Payment Modal Overlay */
+.invd-payment-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.55);
+}
+
+/* Payment Modal */
+.invd-payment-modal {
+    width: 100%;
+    max-width: 480px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 26px;
+    border-radius: 10px;
+    background: var(--color-surface);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+}
+
+.invd-payment-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.invd-payment-header h3 {
+    margin: 0 0 6px;
+    color: var(--color-primary);
+    font-family: var(--font-heading);
+    font-size: 25px;
+}
+
+.invd-payment-header p {
+    margin: 0;
+    color: var(--color-secondary);
+    font-size: 13px;
+}
+
+.invd-payment-header > button {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--color-primary);
+    cursor: pointer;
+}
+
+/* Form Fields */
+.invd-payment-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 17px;
+}
+
+.invd-payment-field label {
+    color: var(--color-primary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.invd-payment-field input,
+.invd-payment-field select,
+.invd-payment-field textarea {
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    outline: none;
+    background: #fff;
+    color: var(--color-primary);
+    font-family: var(--font-body);
+    font-size: 13px;
+    box-sizing: border-box;
+}
+
+.invd-payment-field input:focus,
+.invd-payment-field select:focus,
+.invd-payment-field textarea:focus {
+    border-color: var(--color-accent);
+}
+
+.invd-payment-field textarea {
+    resize: vertical;
+}
+
+/* Form Actions */
+.invd-payment-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.invd-payment-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 11px 17px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--color-primary);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.invd-payment-actions button[type="submit"] {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: #fff;
+}
+
+.invd-payment-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* PAYMENT HISTORY */
+
+.invd-payment-history {
+    margin: 28px 0;
+    padding: 24px;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-surface);
+}
+
+.invd-payment-history-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.invd-payment-history-header h3 {
+    margin: 6px 0 0;
+    color: var(--color-primary);
+    font-family: var(--font-heading);
+    font-size: 25px;
+}
+
+.invd-payment-history-header > strong {
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: var(--color-background);
+    color: var(--color-secondary);
+    font-size: 12px;
+}
+
+.invd-no-payments {
+    margin: 0;
+    padding: 24px 12px;
+    border: 1px dashed var(--color-border);
+    border-radius: 6px;
+    color: var(--color-secondary);
+    font-size: 13px;
+    text-align: center;
+}
+
+.invd-payment-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.invd-payment-table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+.invd-payment-table th,
+.invd-payment-table td {
+    padding: 13px 12px;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-primary);
+    font-family: var(--font-body);
+    font-size: 12px;
+    text-align: left;
+}
+
+.invd-payment-table th {
+    background: var(--color-background);
+    color: var(--color-secondary);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.invd-payment-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.invd-payment-table tbody tr:hover {
+    background: #faf9f6;
+}
+
+.invd-payment-table .invd-text-right {
+    text-align: right;
+}
+
+.invd-payment-table td strong {
+    font-weight: 700;
+}
+
+
+
+/* Dynamic company profile and UPI payment details */
+.invd-company-logo {
+    display: block;
+    max-width: 180px;
+    max-height: 70px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    object-position: left center;
+    margin-bottom: 12px;
+}
+
+.invd-company-contact a {
+    color: inherit;
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+}
+
+.invd-payment-section {
+    padding: 20px;
+    margin-bottom: 25px;
+    border: 1px solid var(--color-border);
+    background: #f8f7f4;
+    border-radius: 4px;
+}
+
+.invd-payment-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.invd-payment-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.invd-payment-info h3 {
+    margin: 0 0 15px;
+    font-family: var(--font-heading);
+    font-size: 20px;
+}
+
+.invd-upi-id {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 12px;
+}
+
+.invd-upi-id span,
+.invd-payment-qr span {
+    color: var(--color-secondary);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.invd-upi-id strong {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.invd-payment-info p {
+    margin: 0;
+    color: var(--color-secondary);
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.invd-payment-qr {
+    width: 145px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.invd-payment-qr img {
+    width: 130px;
+    height: 130px;
+    object-fit: contain;
+    padding: 5px;
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+}
+
+
+
+@media print {
+    .invd-company-logo {
+        max-width: 145px !important;
+        max-height: 55px !important;
+        margin-bottom: 7px !important;
+    }
+
+    .invd-company-contact a {
+        color: #292925 !important;
+        text-decoration: none !important;
+    }
+
+    .invd-payment-section {
+        padding: 12px !important;
+        margin-bottom: 13px !important;
+        background: #f8f7f4 !important;
+        border: 1px solid #e7e4dc !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    .invd-payment-content {
+        gap: 15px !important;
+    }
+
+    .invd-payment-info h3 {
+        font-size: 15px !important;
+        margin-bottom: 8px !important;
+    }
+
+    .invd-upi-id {
+        gap: 3px !important;
+        margin-bottom: 7px !important;
+    }
+
+    .invd-upi-id span,
+    .invd-payment-qr span {
+        font-size: 7px !important;
+    }
+
+    .invd-upi-id strong {
+        font-size: 9px !important;
+    }
+
+    .invd-payment-info p {
+        font-size: 8px !important;
+    }
+
+    .invd-payment-qr {
+        width: 115px !important;
+    }
+
+    .invd-payment-qr img {
+        width: 100px !important;
+        height: 100px !important;
+        object-fit: contain !important;
+    }
+
+    .invd-payment-section {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+}
+
+/* =====================================
+   RESPONSIVE SAFETY
+===================================== */
+
+.invoice-details-page,
+.invoice-details-page * {
+    box-sizing: border-box;
+}
+
+.invoice-details-page {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.invd-document,
+.invd-management,
+.invd-alert {
+    width: 100%;
+    min-width: 0;
+}
+
+.invd-document-header > *,
+.invd-info-grid > *,
+.invd-project-grid > *,
+.invd-payment-content > * {
+    min-width: 0;
+}
+
+.invd-company h1,
+.invd-document-title h2,
+.invd-info-block h3 {
+    overflow-wrap: anywhere;
+}
+
+.invd-company-contact,
+.invd-info-block p,
+.invd-notes-section p,
+.invd-terms-section p {
+    overflow-wrap: anywhere;
+}
+
+/* TABLE SCROLLING */
+
+.invd-items-section,
+.invd-payment-table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+}
+
+.invd-items-table {
+    width: 100%;
+    min-width: 600px;
+}
+
+.invd-payment-table {
+    min-width: 600px;
+}
+
+/* MANAGEMENT */
+
+.invd-management {
+    flex-wrap: wrap;
+}
+
+.invd-management-actions {
+    min-width: 0;
+}
+
+/* PAYMENT MODAL */
+
+.invd-payment-overlay {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.invd-payment-modal {
+    max-height: 90dvh;
+    max-height: min(90vh, 90dvh);
+    overscroll-behavior: contain;
+}
+
+.invd-payment-field input,
+.invd-payment-field select,
+.invd-payment-field textarea {
+    max-width: 100%;
+    min-width: 0;
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (max-width: 900px) {
+    .invd-document {
+        padding: 35px 30px;
+    }
+
+    .invd-document-header {
+        gap: 20px;
+    }
+
+    .invd-company h1 {
+        font-size: 30px;
+    }
+
+    .invd-document-title h2 {
+        font-size: 27px;
+    }
+
+    .invd-info-grid {
+        gap: 22px;
+    }
+
+    .invd-management {
+        padding: 18px;
+    }
+
+    .invd-payment-history {
+        padding: 20px;
+    }
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 700px) {
+    .invd-page-header {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .invd-back-btn,
+    .invd-print-btn {
+        width: 100%;
+        min-height: 43px;
+    }
+
+    .invd-document {
+        padding: 28px 20px;
+    }
+
+    .invd-document-header {
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .invd-company h1 {
+        font-size: 29px;
+    }
+
+    .invd-document-title {
+        align-items: flex-start;
+    }
+
+    .invd-document-title h2 {
+        font-size: 28px;
+    }
+
+    .invd-divider {
+        margin: 22px 0;
+    }
+
+    .invd-info-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 22px;
+    }
+
+    .invd-info-right {
+        align-items: flex-start;
+    }
+
+    .invd-info-right > div {
+        align-items: flex-start;
+    }
+
+    .invd-project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .invd-project-info {
+        padding: 16px;
+    }
+
+    .invd-items-section {
+        margin-bottom: 20px;
+    }
+
+    .invd-totals {
+        width: 100%;
+    }
+
+    .invd-amount-words {
+        padding: 15px;
+    }
+
+    .invd-signature-section {
+        margin-top: 30px;
+    }
+
+    .invd-document-footer {
+        flex-wrap: wrap;
+        margin-top: 30px;
+    }
+
+    .invd-management {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 15px;
+        padding: 17px;
+    }
+
+    .invd-management-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+    }
+
+    .invd-management-actions button {
+        justify-content: center;
+        width: 100%;
+        min-height: 42px;
+    }
+
+    .invd-payment-content {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .invd-payment-qr {
+        align-self: center;
+    }
+
+    .invd-payment-history {
+        padding: 16px;
+    }
+
+    .invd-payment-history-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .invd-payment-history-header h3 {
+        font-size: 22px;
+    }
+
+    .invd-alert {
+        font-size: 11px;
+        line-height: 1.6;
+    }
+}
+
+/* =====================================
+   SMALL MOBILE
+===================================== */
+
+@media (max-width: 480px) {
+    .invd-document {
+        padding: 22px 15px;
+    }
+
+    .invd-company h1 {
+        font-size: 26px;
+    }
+
+    .invd-company > p {
+        font-size: 7px;
+    }
+
+    .invd-document-title h2 {
+        font-size: 25px;
+    }
+
+    .invd-info-block h3 {
+        font-size: 21px;
+    }
+
+    .invd-project-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 13px;
+    }
+
+    .invd-project-info {
+        padding: 14px;
+    }
+
+    .invd-items-table {
+        min-width: 560px;
+    }
+
+    .invd-totals > div {
+        gap: 10px;
+        font-size: 10px;
+    }
+
+    .invd-grand-total strong {
+        font-size: 14px;
+    }
+
+    .invd-amount-words > strong {
+        font-size: 15px;
+    }
+
+    .invd-document-footer {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .invd-signature-section {
+        margin-top: 25px;
+    }
+
+    .invd-signature-section > div {
+        width: 160px;
+    }
+
+    .invd-payment-overlay {
+        align-items: flex-start;
+        padding: 12px;
+    }
+
+    .invd-payment-modal {
+        padding: 18px;
+        margin: auto 0;
+    }
+
+    .invd-payment-header h3 {
+        font-size: 22px;
+    }
+
+    .invd-payment-actions {
+        flex-direction: column-reverse;
+        gap: 9px;
+    }
+
+    .invd-payment-actions button {
+        width: 100%;
+        min-height: 43px;
+    }
+
+    .invd-payment-section {
+        padding: 15px;
+    }
+
+    .invd-payment-info h3 {
+        font-size: 19px;
+    }
+
+    .invd-payment-qr img {
+        width: 120px;
+        height: 120px;
+    }
+}
+
+/* =====================================
+   EXTRA SMALL MOBILE
+===================================== */
+
+@media (max-width: 360px) {
+    .invd-document {
+        padding: 18px 12px;
+    }
+
+    .invd-company h1 {
+        font-size: 23px;
+    }
+
+    .invd-document-title h2 {
+        font-size: 23px;
+    }
+
+    .invd-label {
+        font-size: 8px;
+    }
+
+    .invd-project-info,
+    .invd-payment-section {
+        padding: 12px;
+    }
+
+    .invd-payment-modal {
+        padding: 15px;
+    }
+
+    .invd-payment-history {
+        padding: 13px;
+    }
+
+    .invd-management {
+        padding: 14px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .invoice-details-page *,
+    .invoice-details-page *::before,
+    .invoice-details-page *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
