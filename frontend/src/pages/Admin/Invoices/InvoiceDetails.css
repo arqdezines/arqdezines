@@ -1687,3 +1687,200 @@
     }
 }
 
+/* =====================================
+   INVOICE APPROVAL WORKFLOW
+===================================== */
+
+.invd-management {
+    align-items: flex-start;
+}
+
+.invd-management > div:first-child {
+    min-width: 180px;
+}
+
+.invd-management > div:first-child p {
+    margin-top: 8px;
+    line-height: 1.6;
+}
+
+.invd-management-actions button {
+    transition: background 0.2s ease, opacity 0.2s ease;
+}
+
+.invd-management-actions button:hover:not(:disabled) {
+    opacity: 0.88;
+}
+
+.invd-management-actions button:nth-child(1) {
+    background: var(--color-primary);
+    color: #fff;
+}
+
+/* Approval status */
+
+.invd-management > div:first-child p strong {
+    color: var(--color-primary);
+    text-transform: capitalize;
+}
+
+/* Rejection message */
+
+.invd-management > div:first-child p:has(+ p) {
+    overflow-wrap: anywhere;
+}
+
+.invd-cancelled-message {
+    color: #a24c4c !important;
+    font-weight: 600;
+}
+
+/* Rejection form */
+
+.invd-management > form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    padding: 18px;
+    margin-top: 15px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    background: #fff;
+}
+
+.invd-management > form label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.invd-management > form textarea {
+    width: 100%;
+    min-height: 90px;
+    padding: 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 5px;
+    resize: vertical;
+    font-family: var(--font-body);
+    font-size: 12px;
+    box-sizing: border-box;
+}
+
+.invd-management > form textarea:focus {
+    outline: none;
+    border-color: var(--color-accent);
+}
+
+.invd-management > form button {
+    min-height: 38px;
+    padding: 9px 15px;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    background: #fff;
+    color: var(--color-primary);
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.invd-management > form button[type="submit"] {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #fff;
+}
+
+.invd-management > form button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Approval history */
+
+.invd-approval-history {
+    width: 100%;
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid var(--color-border);
+}
+
+.invd-approval-history h4 {
+    margin: 0 0 14px;
+    font-family: var(--font-heading);
+    font-size: 17px;
+    color: var(--color-primary);
+}
+
+.invd-approval-history > div {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.invd-approval-history > div:last-child {
+    border-bottom: none;
+}
+
+.invd-approval-history strong {
+    font-size: 11px;
+    color: var(--color-primary);
+}
+
+.invd-approval-history span,
+.invd-approval-history small {
+    color: var(--color-secondary);
+    font-size: 10px;
+}
+
+.invd-approval-history p {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 9px 11px;
+    background: #f8f7f4;
+    border-radius: 4px;
+    color: var(--color-secondary);
+    font-size: 11px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* Awaiting approval */
+
+.invd-management-actions > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #98733b;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+    .invd-management > div:first-child {
+        width: 100%;
+    }
+
+    .invd-management > form {
+        padding: 14px;
+    }
+
+    .invd-management > form button {
+        width: 100%;
+    }
+
+    .invd-approval-history > div {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+
+    .invd-approval-history p {
+        grid-column: 1;
+    }
+}
+

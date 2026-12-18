@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { numberToIndianWords } from "../../../utils/numberToIndianWords";
+import { useAuth } from "../../../context/AuthContext";
 import {
     ArrowLeft,
     Printer,
@@ -11,6 +12,10 @@ import {
     FileText,
     IndianRupee,
     X,
+    Send,
+    ShieldCheck,
+    Clock,
+    AlertCircle,
 } from "lucide-react";
 import api from "../../../services/api";
 import "./InvoiceDetails.css";
@@ -64,6 +69,11 @@ function InvoiceDetails() {
     const [payments, setPayments] = useState([]);
     const [showPaymentForm, setShowPaymentForm] = useState(false);
     const [paymentLoading, setPaymentLoading] = useState(false);
+    const { admin } = useAuth();
+    const isAdmin = admin?.role === "admin";
+
+    const [rejectionReason, setRejectionReason] = useState("");
+    const [showRejectForm, setShowRejectForm] = useState(false);
 
     const [paymentForm, setPaymentForm] = useState({
         amount: "",
@@ -149,6 +159,56 @@ function InvoiceDetails() {
             setUpdating(false);
         }
     };
+    const runApprovalAction = async (action, payload = {}) => {
+    const messages = {
+        submit: "Submit this invoice for approval?",
+        approve: "Approve this invoice?",
+        reject: "Reject this invoice?",
+    };
+
+    if (!window.confirm(messages[action])) return;
+
+    try {
+        setUpdating(true);
+        setError("");
+        setSuccess("");
+
+        let response;
+
+        if (action === "submit") {
+            response = await api.patch(`/invoices/${id}/submit`);
+        } else if (action === "approve") {
+            response = await api.patch(`/invoices/${id}/approve`);
+        } else if (action === "reject") {
+            response = await api.patch(`/invoices/${id}/reject`, payload);
+        }
+
+        setInvoice(response.data.data);
+        setShowRejectForm(false);
+        setRejectionReason("");
+        setSuccess(response.data.message || "Approval workflow updated.");
+    } catch (err) {
+        setError(
+            err.response?.data?.message ||
+            "Unable to update invoice approval."
+        );
+    } finally {
+        setUpdating(false);
+    }
+};
+
+const handleRejectApproval = (e) => {
+    e.preventDefault();
+
+    const reason = rejectionReason.trim();
+
+    if (!reason || reason.length > 1000) {
+        setError("Enter a rejection reason (maximum 1000 characters).");
+        return;
+    }
+
+    runApprovalAction("reject", { reason });
+};
     const handlePaymentSubmit = async (e) => {
         e.preventDefault();
 
@@ -218,6 +278,16 @@ function InvoiceDetails() {
     const isDraft = invoice.status === "draft";
     const isIssued = invoice.status === "issued";
     const isCancelled = invoice.status === "cancelled";
+    const approvalStatus = invoice.approvalStatus || "draft";
+
+    const canSubmitForApproval =
+        isDraft && ["draft", "rejected"].includes(approvalStatus);
+
+    const isPendingApproval =
+        isDraft && approvalStatus === "pending";
+
+    const isApproved =
+        isDraft && approvalStatus === "approved";
 
     const canCancel =
         isIssued && Number(invoice.paidAmount || 0) === 0;
@@ -630,20 +700,70 @@ function InvoiceDetails() {
             <section className="invd-management no-print">
                 <div>
                     <h3>Invoice Management</h3>
+
                     <p>
-                        Current status:{" "}
-                        <strong>
-                            {statusLabels[invoice.status] || invoice.status}
-                        </strong>
+                        Invoice Status: <strong>{statusLabels[invoice.status]}</strong>
                     </p>
+
+                    <p>
+                        Approval Status: <strong>{approvalStatus.toUpperCase()}</strong>
+                    </p>
+
+                    {invoice.rejectionReason && approvalStatus === "rejected" && (
+                        <p>
+                            Rejection Reason: {invoice.rejectionReason}
+                        </p>
+                    )}
                 </div>
 
                 <div className="invd-management-actions">
 
-                    {isDraft && (
+                    {canSubmitForApproval && (
                         <button
-                            className="invd-action-issue"
+                            type="button"
                             disabled={updating}
+                            onClick={() => runApprovalAction("submit")}
+                        >
+                            <Send size={16} />
+                            {approvalStatus === "rejected"
+                                ? "Resubmit for Approval"
+                                : "Submit for Approval"}
+                        </button>
+                    )}
+
+                    {isPendingApproval && (
+                        isAdmin ? (
+                            <>
+                                <button
+                                    type="button"
+                                    disabled={updating}
+                                    onClick={() => runApprovalAction("approve")}
+                                >
+                                    <ShieldCheck size={16} />
+                                    Approve Invoice
+                                </button>
+
+                                <button
+                                    type="button"
+                                    disabled={updating}
+                                    onClick={() => setShowRejectForm(true)}
+                                >
+                                    <XCircle size={16} />
+                                    Reject Invoice
+                                </button>
+                            </>
+                        ) : (
+                            <span>
+                                <Clock size={16} /> Awaiting admin approval
+                            </span>
+                        )
+                    )}
+
+                    {isApproved && (
+                        <button
+                            type="button"
+                            disabled={updating}
+                            className="invd-action-issue"
                             onClick={() => updateInvoiceStatus("issue")}
                         >
                             <CheckCircle size={16} />
@@ -653,6 +773,7 @@ function InvoiceDetails() {
 
                     {canCancel && (
                         <button
+                            type="button"
                             className="invd-action-cancel"
                             disabled={updating}
                             onClick={() => updateInvoiceStatus("cancel")}
@@ -661,6 +782,12 @@ function InvoiceDetails() {
                             Cancel Invoice
                         </button>
                     )}
+                    {isCancelled && (
+                        <p className="invd-cancelled-message">
+                            This invoice has been cancelled.
+                        </p>
+                    )}
+
                     {isIssued && Number(invoice.balanceDue) > 0 && (
                         <button
                             type="button"
@@ -672,21 +799,53 @@ function InvoiceDetails() {
                         </button>
                     )}
 
-                    {isIssued && !canCancel && (
-                        <span className="invd-final-message">
-                            <FileText size={16} />
-                            Invoice has received payment and cannot be cancelled.
-                        </span>
-                    )}
-
-                    {isCancelled && (
-                        <span className="invd-final-message">
-                            <CheckCircle size={16} />
-                            This invoice has been cancelled.
-                        </span>
-                    )}
-
                 </div>
+
+                {showRejectForm && isAdmin && isPendingApproval && (
+                    <form onSubmit={handleRejectApproval}>
+                        <label>Reason for rejection</label>
+
+                        <textarea
+                            value={rejectionReason}
+                            onChange={(e) => setRejectionReason(e.target.value)}
+                            maxLength={1000}
+                            required
+                            rows={3}
+                        />
+
+                        <button type="button" onClick={() => setShowRejectForm(false)}>
+                            Cancel
+                        </button>
+
+                        <button
+                            type="submit"
+                            disabled={updating || !rejectionReason.trim()}
+                        >
+                            Confirm Rejection
+                        </button>
+                    </form>
+                )}
+
+                {Array.isArray(invoice.approvalHistory) &&
+                    invoice.approvalHistory.length > 0 && (
+                        <div className="invd-approval-history">
+                            <h4>Approval History</h4>
+
+                            {invoice.approvalHistory.map((entry, index) => (
+                                <div key={entry._id || index}>
+                                    <strong>
+                                        {entry.action.replaceAll("_", " ").toUpperCase()}
+                                    </strong>
+
+                                    <span>{formatDate(entry.performedAt)}</span>
+
+                                    <small>Version {entry.version}</small>
+
+                                    {entry.reason && <p>{entry.reason}</p>}
+                                </div>
+                            ))}
+                        </div>
+                    )}
             </section>
             {/* RECORD PAYMENT MODAL */}
 
