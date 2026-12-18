@@ -1,11 +1,11 @@
 
 import { useEffect, useMemo, useState } from "react";
-import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { Plus, Trash2, ArrowLeft, Save } from "lucide-react";
 import "./CreateInvoice.css";
+import api from "../../../services/api";
 
-const API_URL = "http://localhost:5000/api";
+
 
 const today = new Date().toISOString().split("T")[0];
 
@@ -54,40 +54,38 @@ const CreateInvoice = () => {
   );
 
   // Fetch paginated projects
-  useEffect(() => {
-    const fetchProjects = async () => {
-      try {
-        setLoadingProjects(true);
-        setError("");
 
-        const response = await axios.get(
-          `${API_URL}/client-projects`,
-          {
-            params: {
-              page: projectPage,
-              limit: 10,
-              search: projectSearch,
-            },
-            withCredentials: true,
-          }
-        );
+useEffect(() => {
+  const fetchProjects = async () => {
+    try {
+      setLoadingProjects(true);
+      setError("");
 
-        const result = response.data;
+      const response = await api.get("/client-projects", {
+        params: {
+          page: projectPage,
+          limit: 10,
+          search: projectSearch,
+        },
+      });
 
-        setProjects(result.data || []);
-        setProjectTotalPages(result.totalPages || 1);
-      } catch (err) {
-        setError(
-          err.response?.data?.message ||
-            "Unable to load client projects."
-        );
-      } finally {
-        setLoadingProjects(false);
-      }
-    };
+      const result = response.data;
 
-    fetchProjects();
-  }, [projectPage, projectSearch]);
+      setProjects(result.data || []);
+      setProjectTotalPages(result.totalPages || 1);
+    } catch (err) {
+      setError(
+        err.response?.data?.message ||
+          "Unable to load client projects."
+      );
+    } finally {
+      setLoadingProjects(false);
+    }
+  };
+
+  fetchProjects();
+}, [projectPage, projectSearch]);
+
 
   // Form field handler
   const handleChange = (e) => {
@@ -256,11 +254,8 @@ const CreateInvoice = () => {
         termsAndConditions: form.termsAndConditions,
       };
 
-      const response = await axios.post(
-        `${API_URL}/invoices`,
-        payload,
-        { withCredentials: true }
-      );
+      const response = await api.post("/invoices", payload);
+
 
       const invoiceId = response.data.data._id;
 
