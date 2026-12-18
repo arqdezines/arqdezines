@@ -16,7 +16,7 @@ const createAdmin = async () => {
             throw new Error("Required admin environment variables are missing");
         }
 
-        if (ADMIN_PASSWORD.length < 8) {
+        if (ADMIN_PASSWORD.length < 12) {
             throw new Error("Admin password must contain at least 12 characters");
         }
 
