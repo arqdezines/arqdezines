@@ -1,8 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import "./Home.css";
-import InteriorExperience from
-    "../../components/InteriorExperience/InteriorExperience";
 
 const Home = () => {
     return (
@@ -42,7 +40,7 @@ const Home = () => {
                     </div>
                 </div>
             </section>
-            <InteriorExperience />
+            
 
             <section className="intro-section container">
                 <div className="section-label">
