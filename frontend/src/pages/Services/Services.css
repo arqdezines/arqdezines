@@ -259,3 +259,29 @@
         transition-duration: 0.01ms !important;
     }
 }
+.services-retry-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin-top: 20px;
+    padding: 12px 24px;
+    border: 1px solid var(--color-primary, #292721);
+    background: var(--color-primary, #292721);
+    color: #fff;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.services-retry-btn:hover {
+    background: transparent;
+    color: var(--color-primary, #292721);
+}
+
+.services-retry-btn:focus-visible {
+    outline: 2px solid var(--color-accent, #927d62);
+    outline-offset: 4px;
+}

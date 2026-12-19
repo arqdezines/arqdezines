@@ -1,10 +1,13 @@
-
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import morgan from "morgan";
 import rateLimit from "express-rate-limit";
 import cookieParser from "cookie-parser";
+
+/* =========================================
+   ROUTE IMPORTS
+========================================= */
 
 import authRoutes from "./routes/authRoutes.js";
 import projectRoutes from "./routes/projectRoutes.js";
@@ -18,15 +21,31 @@ import invoiceRoutes from "./routes/invoiceRoutes.js";
 import paymentRoutes from "./routes/paymentRoutes.js";
 import reportRoutes from "./routes/reportRoutes.js";
 
+// SEO routes
+import sitemapRoutes from "./routes/sitemapRoutes.js";
+
+/* =========================================
+   EXPRESS APPLICATION
+========================================= */
+
 const app = express();
 
-// Trust proxy (Render)
+/* =========================================
+   TRUST PROXY - RENDER
+========================================= */
+
 app.set("trust proxy", 1);
 
-// Security headers
+/* =========================================
+   SECURITY HEADERS
+========================================= */
+
 app.use(helmet());
 
-// CORS configuration
+/* =========================================
+   CORS CONFIGURATION
+========================================= */
+
 const allowedOrigins = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
@@ -42,7 +61,9 @@ app.use(
 
             return callback(new Error("Not allowed by CORS"));
         },
+
         credentials: true,
+
         methods: [
             "GET",
             "POST",
@@ -51,6 +72,7 @@ app.use(
             "DELETE",
             "OPTIONS",
         ],
+
         allowedHeaders: [
             "Content-Type",
             "Authorization",
@@ -58,22 +80,39 @@ app.use(
     })
 );
 
-// Body parsers
+/* =========================================
+   BODY PARSERS
+========================================= */
+
 app.use(express.json({ limit: "1mb" }));
-app.use(express.urlencoded({ extended: true }));
+
+app.use(express.urlencoded({
+    extended: true,
+}));
+
 app.use(cookieParser());
 
-// Request logging
+/* =========================================
+   REQUEST LOGGING
+========================================= */
+
 if (process.env.NODE_ENV !== "production") {
     app.use(morgan("dev"));
 }
 
-// General API rate limiter
+/* =========================================
+   GENERAL API RATE LIMITER
+========================================= */
+
 const apiLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
+
     limit: 200,
+
     standardHeaders: "draft-8",
+
     legacyHeaders: false,
+
     message: {
         success: false,
         message: "Too many requests. Please try again later.",
@@ -82,19 +121,29 @@ const apiLimiter = rateLimit({
 
 app.use("/api", apiLimiter);
 
-// Login rate limiter
+/* =========================================
+   LOGIN RATE LIMITER
+========================================= */
+
 const loginLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
+
     limit: 10,
+
     standardHeaders: "draft-8",
+
     legacyHeaders: false,
+
     message: {
         success: false,
         message: "Too many login attempts. Try again later.",
     },
 });
 
-// Health check
+/* =========================================
+   HEALTH CHECK
+========================================= */
+
 app.get("/api/health", (req, res) => {
     res.status(200).json({
         success: true,
@@ -102,23 +151,57 @@ app.get("/api/health", (req, res) => {
     });
 });
 
-// Authentication routes
+/* =========================================
+   PUBLIC SEO ROUTES
+========================================= */
+
+// GET /sitemap.xml
+app.use("/", sitemapRoutes);
+
+/* =========================================
+   AUTHENTICATION ROUTES
+========================================= */
+
 app.use("/api/auth/login", loginLimiter);
+
 app.use("/api/auth", authRoutes);
 
-// Application routes
+/* =========================================
+   WEBSITE MANAGEMENT ROUTES
+========================================= */
+
 app.use("/api/projects", projectRoutes);
+
 app.use("/api/services", serviceRoutes);
+
 app.use("/api/media", mediaRoutes);
+
+/* =========================================
+   BUSINESS MANAGEMENT ROUTES
+========================================= */
+
 app.use("/api/leads", leadRoutes);
+
 app.use("/api/quotations", quotationRoutes);
-app.use("/api/company-profile", companyProfileRoutes);
+
 app.use("/api/client-projects", clientProjectRoutes);
+
 app.use("/api/invoices", invoiceRoutes);
+
 app.use("/api/payments", paymentRoutes);
+
 app.use("/api/reports", reportRoutes);
 
-// 404 handler
+/* =========================================
+   COMPANY CONFIGURATION ROUTES
+========================================= */
+
+app.use("/api/company-profile", companyProfileRoutes);
+
+/* =========================================
+   404 ROUTE HANDLER
+========================================= */
+
 app.use((req, res) => {
     res.status(404).json({
         success: false,
@@ -126,7 +209,10 @@ app.use((req, res) => {
     });
 });
 
-// Central error handler
+/* =========================================
+   CENTRAL ERROR HANDLER
+========================================= */
+
 app.use((error, req, res, next) => {
     console.error(error);
 
@@ -134,10 +220,14 @@ app.use((error, req, res, next) => {
         return next(error);
     }
 
-    const statusCode = error.status || error.statusCode || 500;
+    const statusCode =
+        error.status ||
+        error.statusCode ||
+        500;
 
     res.status(statusCode).json({
         success: false,
+
         message:
             process.env.NODE_ENV === "production"
                 ? statusCode >= 500
@@ -146,5 +236,9 @@ app.use((error, req, res, next) => {
                 : error.message,
     });
 });
+
+/* =========================================
+   EXPORT APPLICATION
+========================================= */
 
 export default app;

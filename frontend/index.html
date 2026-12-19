@@ -1,13 +1,84 @@
-<!doctype html>
-<html lang="en">
+
+<!DOCTYPE html>
+<html lang="en-IN">
   <head>
+    <!-- CORE DOCUMENT CONFIGURATION -->
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>frontend</title>
+
+    <!-- BRAND IDENTITY -->
+    <meta name="author" content="ARQ DEZINES" />
+    <meta name="publisher" content="ARQ DEZINES" />
+    <meta name="application-name" content="ARQ DEZINES" />
+    <meta name="theme-color" content="#111111" />
+
+    <!-- BRAND ICONS -->
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="512x512"
+      href="/favicon.png"
+    />
+
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <!-- ORGANIZATION STRUCTURED DATA -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "@id": "https://arqdezines.in/#organization",
+        "name": "ARQ DEZINES",
+        "url": "https://arqdezines.in/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://arqdezines.in/logo.webp"
+        },
+        "image": "https://arqdezines.in/og-image.jpg",
+        "slogan": "Spaces That Tell Stories",
+        "description": "Architecture and interior design studio offering residential design, commercial design, architectural planning and space planning.",
+        "areaServed": {
+          "@type": "Country",
+          "name": "India"
+        },
+        "knowsAbout": [
+          "Architecture",
+          "Interior Design",
+          "Residential Design",
+          "Commercial Design",
+          "Space Planning",
+          "Architectural Drawings",
+          "2D Floor Plans",
+          "3D Visualization"
+        ]
+      }
+    </script>
+
+    <!-- WEBSITE STRUCTURED DATA -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": "https://arqdezines.in/#website",
+        "name": "ARQ DEZINES",
+        "url": "https://arqdezines.in/",
+        "inLanguage": "en-IN",
+        "publisher": {
+          "@id": "https://arqdezines.in/#organization"
+        }
+      }
+    </script>
   </head>
+
   <body>
+    <noscript>
+      ARQ DEZINES is an architecture and interior design studio.
+      Please enable JavaScript to explore our projects, services
+      and design portfolio.
+    </noscript>
+
     <div id="root"></div>
+
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
