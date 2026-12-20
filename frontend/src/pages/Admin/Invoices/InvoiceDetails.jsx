@@ -1,5 +1,5 @@
-
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal, flushSync } from "react-dom";
 import { useNavigate, useParams } from "react-router-dom";
 import { numberToIndianWords } from "../../../utils/numberToIndianWords";
 import { useAuth } from "../../../context/AuthContext";
@@ -56,6 +56,147 @@ const paymentStatusLabels = {
     paid: "Paid",
 };
 
+const formatPaymentMode = (mode) =>
+    (mode || "—").replaceAll("-", " ").toUpperCase();
+
+function PaymentHistoryTable({ payments, currencyCode, onPrintReceipt }) {
+    return (
+        <div className="invd-payment-table-wrapper">
+            <table className="invd-payment-table">
+                <thead>
+                    <tr>
+                        <th>Payment No.</th>
+                        <th>Date</th>
+                        <th>Mode</th>
+                        <th>Reference</th>
+                        <th>Received By</th>
+                        <th className="invd-text-right">Amount</th>
+                        {onPrintReceipt && <th className="no-print">Action</th>}
+                    </tr>
+                </thead>
+                <tbody>
+                    {payments.map((payment) => (
+                        <tr key={payment._id || payment.paymentNumber}>
+                            <td>{payment.paymentNumber}</td>
+                            <td>{formatDate(payment.paymentDate)}</td>
+                            <td>{formatPaymentMode(payment.paymentMode)}</td>
+                            <td>{payment.transactionReference || "—"}</td>
+                            <td>{payment.receivedBy?.name || "—"}</td>
+                            <td className="invd-text-right">
+                                <strong>{currency(payment.amount, currencyCode)}</strong>
+                            </td>
+                            {onPrintReceipt && (
+                                <td className="no-print">
+                                    <button type="button" className="invd-receipt-btn"
+                                        onClick={() => onPrintReceipt(payment)}
+                                        aria-label={`Print receipt ${payment.paymentNumber}`}>
+                                        <Printer size={14} /> Receipt
+                                    </button>
+                                </td>
+                            )}
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </div>
+    );
+}
+
+function PaymentPrintDocument({ invoice, companyProfile, payments, payment }) {
+    const isReceipt = Boolean(payment);
+    const company = companyProfile?.businessName || "ARQ DEZINES";
+    const title = isReceipt ? "PAYMENT RECEIPT" : "PAYMENT STATEMENT";
+    const currencyCode = invoice.currency || "INR";
+    const total = payments.reduce((sum, row) => sum + Number(row.amount || 0), 0);
+
+    return (
+        <article className="invd-document invd-payment-print-document">
+            <header className="invd-document-header">
+                <div className="invd-company">
+                    {companyProfile?.logoUrl && (
+                        <img className="invd-company-logo" src={companyProfile.logoUrl} alt={company + " logo"} />
+                    )}
+                    <h1>{company}</h1>
+                    <div className="invd-company-contact">
+                        {companyProfile?.address && <span>{companyProfile.address}</span>}
+                        {companyProfile?.contactNumber && <span>Phone: {companyProfile.contactNumber}</span>}
+                        {companyProfile?.email && <span>Email: {companyProfile.email}</span>}
+                        {companyProfile?.gstin && <span>GSTIN: {companyProfile.gstin}</span>}
+                        {companyProfile?.website && <span>Website: {companyProfile.website}</span>}
+                    </div>
+                </div>
+                <div className="invd-document-title">
+                    <h2>{title}</h2>
+                    <strong>{isReceipt ? payment.paymentNumber : invoice.invoiceNumber}</strong>
+                </div>
+            </header>
+            <div className="invd-divider" />
+
+            <section className="invd-info-grid invd-payment-print-parties">
+                <div className="invd-info-block">
+                    <span className="invd-label">RECEIVED FROM</span>
+                    <h3>{invoice.customerDetails?.name || "—"}</h3>
+                    <p>{invoice.customerDetails?.address || "—"}</p>
+                    <p>{invoice.customerDetails?.phone || "—"}</p>
+                    {invoice.customerDetails?.email && <p>{invoice.customerDetails.email}</p>}
+                </div>
+                <div className="invd-info-right">
+                    <div><span className="invd-label">INVOICE NUMBER</span><strong>{invoice.invoiceNumber}</strong></div>
+                    <div><span className="invd-label">PROJECT</span><strong>{invoice.projectDetails?.projectName || "—"}</strong></div>
+                    <div><span className="invd-label">{isReceipt ? "PAYMENT DATE" : "STATEMENT DATE"}</span>
+                        <strong>{formatDate(isReceipt ? payment.paymentDate : new Date())}</strong></div>
+                </div>
+            </section>
+
+            {isReceipt ? (
+                <>
+                    <section className="invd-receipt-details">
+                        <div><span>Payment number</span><strong>{payment.paymentNumber}</strong></div>
+                        <div><span>Payment mode</span><strong>{formatPaymentMode(payment.paymentMode)}</strong></div>
+                        <div><span>Transaction reference</span><strong>{payment.transactionReference || "—"}</strong></div>
+                        <div><span>Received by</span><strong>{payment.receivedBy?.name || "—"}</strong></div>
+                    </section>
+                    <section className="invd-amount-words invd-receipt-total">
+                        <span className="invd-label">AMOUNT RECEIVED</span>
+                        <strong>{currency(payment.amount, currencyCode)}</strong>
+                        {currencyCode === "INR" && <p>Amount in words: {numberToIndianWords(payment.amount)}</p>}
+                    </section>
+                    <p className="invd-receipt-note">This receipt acknowledges the individual payment recorded above against the referenced invoice.</p>
+                </>
+            ) : (
+                <>
+                    <section className="invd-payment-history">
+                        <div className="invd-payment-history-header">
+                            <div><h3>Payment History</h3></div>
+                            <strong>{payments.length} Payments</strong>
+                        </div>
+                        {payments.length ? (
+                            <PaymentHistoryTable payments={payments} currencyCode={currencyCode} />
+                        ) : <p className="invd-no-payments">No payments recorded yet.</p>}
+                    </section>
+                    <section className="invd-receipt-details invd-statement-totals">
+                        <div><span>Total of listed payments</span><strong>{currency(total, currencyCode)}</strong></div>
+                        <div><span>Invoice grand total</span><strong>{currency(invoice.grandTotal, currencyCode)}</strong></div>
+                        <div><span>Current invoice paid amount</span><strong>{currency(invoice.paidAmount, currencyCode)}</strong></div>
+                        <div><span>Current balance due</span><strong>{currency(invoice.balanceDue, currencyCode)}</strong></div>
+                    </section>
+                </>
+            )}
+            <section className="invd-signature-section">
+                <div>
+                    <span>For {company}</span>
+                    <div className="invd-signature-line" />
+                    <strong>Authorized Signatory</strong>
+                </div>
+            </section>
+            <footer className="invd-document-footer">
+                <strong>{company}</strong>
+                <span>Computer-generated {isReceipt ? "payment receipt" : "payment statement"}.</span>
+            </footer>
+        </article>
+    );
+}
+
 function InvoiceDetails() {
     const { id } = useParams();
     const navigate = useNavigate();
@@ -67,6 +208,11 @@ function InvoiceDetails() {
     const [error, setError] = useState("");
     const [success, setSuccess] = useState("");
     const [payments, setPayments] = useState([]);
+    const [paymentsLoading, setPaymentsLoading] = useState(true);
+    const [paymentsError, setPaymentsError] = useState("");
+    const [loadedPaymentsFor, setLoadedPaymentsFor] = useState(null);
+    const paymentRequest = useRef(0);
+    const [printSelection, setPrintSelection] = useState({ mode: "invoice", payment: null });
     const [showPaymentForm, setShowPaymentForm] = useState(false);
     const [paymentLoading, setPaymentLoading] = useState(false);
     const { admin } = useAuth();
@@ -100,17 +246,33 @@ function InvoiceDetails() {
         }
     };
     const fetchPayments = async () => {
+        const request = ++paymentRequest.current;
+        setPaymentsLoading(true);
+        setPaymentsError("");
+        setLoadedPaymentsFor(null);
+        setPayments([]);
         try {
             const response = await api.get(`/payments/invoice/${id}`);
+            if (request !== paymentRequest.current) return;
+            if (!Array.isArray(response.data?.data)) {
+                throw new Error("Unexpected payment history response.");
+            }
             setPayments(response.data.data);
+            setLoadedPaymentsFor(id);
         } catch (error) {
+            if (request !== paymentRequest.current) return;
+            setPaymentsError(error.response?.data?.message || "Unable to load payment history.");
             console.error("Failed to fetch payments:", error);
+        } finally {
+            if (request === paymentRequest.current) setPaymentsLoading(false);
         }
     };
 
     useEffect(() => {
+        setPrintSelection({ mode: "invoice", payment: null });
         fetchInvoice();
         fetchPayments();
+        return () => { paymentRequest.current += 1; };
     }, [id]);
 
     useEffect(() => {
@@ -251,7 +413,22 @@ const handleRejectApproval = (e) => {
         }
     };
 
-    const handlePrint = () => {
+    // A body-level print portal keeps the document outside the admin layout.
+    // Reset to invoice mode after printing or cancelling the print dialog.
+    useEffect(() => {
+        const resetPrint = () => setPrintSelection({ mode: "invoice", payment: null });
+        window.addEventListener("afterprint", resetPrint);
+        return () => window.removeEventListener("afterprint", resetPrint);
+    }, []);
+
+    const canPrintPayments = !paymentsLoading && !paymentsError && !paymentLoading &&
+        loadedPaymentsFor === id && String(invoice?._id) === id;
+
+    const handlePrint = (mode = "invoice", payment = null) => {
+        if (!canPrintPayments) return;
+
+        // Commit the selected printable document before opening the print dialog.
+        flushSync(() => setPrintSelection({ mode, payment }));
         window.print();
     };
 
@@ -292,45 +469,7 @@ const handleRejectApproval = (e) => {
     const canCancel =
         isIssued && Number(invoice.paidAmount || 0) === 0;
 
-    return (
-        <div className="invoice-details-page">
-
-            {/* PAGE HEADER */}
-
-            <div className="invd-page-header no-print">
-                <button
-                    className="invd-back-btn"
-                    onClick={() =>
-                        navigate("/api/admin/dashboard/invoices")
-                    }
-                >
-                    <ArrowLeft size={17} />
-                    Back to Invoices
-                </button>
-
-                <button
-                    className="invd-print-btn"
-                    onClick={handlePrint}
-                >
-                    <Printer size={17} />
-                    Print / Save PDF
-                </button>
-            </div>
-
-            {error && (
-                <div className="invd-alert invd-alert-error no-print">
-                    {error}
-                </div>
-            )}
-
-            {success && (
-                <div className="invd-alert invd-alert-success no-print">
-                    {success}
-                </div>
-            )}
-
-            {/* INVOICE DOCUMENT */}
-
+    const renderInvoiceDocument = (printOnly) => (
             <article className="invd-document">
 
                 <header className="invd-document-header">
@@ -551,56 +690,42 @@ const handleRejectApproval = (e) => {
                 </section>
                 {/* PAYMENT HISTORY */}
 
-                <section className="invd-payment-history no-print">
+                <section className="invd-payment-history">
                     <div className="invd-payment-history-header">
                         <div>
                             <span className="invd-label">PAYMENT RECORDS</span>
                             <h3>Payment History</h3>
                         </div>
-
-                        <strong>{payments.length} Payments</strong>
-                    </div>
-
-                    {payments.length === 0 ? (
-                        <p className="invd-no-payments">
-                            No payments recorded yet.
-                        </p>
-                    ) : (
-                        <div className="invd-payment-table-wrapper">
-                            <table className="invd-payment-table">
-                                <thead>
-                                    <tr>
-                                        <th>Payment No.</th>
-                                        <th>Date</th>
-                                        <th>Mode</th>
-                                        <th>Reference</th>
-                                        <th>Received By</th>
-                                        <th className="invd-text-right">Amount</th>
-                                    </tr>
-                                </thead>
-
-                                <tbody>
-                                    {payments.map((payment) => (
-                                        <tr key={payment._id}>
-                                            <td>{payment.paymentNumber}</td>
-                                            <td>{formatDate(payment.paymentDate)}</td>
-                                            <td>
-                                                {(payment.paymentMode || "—")
-                                                    .replace("-", " ")
-                                                    .toUpperCase()}
-                                            </td>
-                                            <td>
-                                                {payment.transactionReference || "—"}
-                                            </td>
-                                            <td>{payment.receivedBy?.name || "—"}</td>
-                                            <td className="invd-text-right">
-                                                <strong>{currency(payment.amount, invoice.currency)}</strong>
-                                            </td>
-                                        </tr>
-                                    ))}
-                                </tbody>
-                            </table>
+                        <div className="invd-payment-history-actions">
+                            {!paymentsLoading && !paymentsError && loadedPaymentsFor === id && <strong>{payments.length} Payments</strong>}
+                            {!printOnly && (
+                                <button type="button" className="invd-receipt-btn no-print"
+                                    disabled={!canPrintPayments}
+                                    onClick={() => handlePrint("statement")}>
+                                    <Printer size={15} /> Print Statement
+                                </button>
+                            )}
                         </div>
+                    </div>
+                    {paymentsError ? (
+                        <div className="invd-no-payments" role="alert">
+                            {paymentsError}
+                            {!printOnly && <button type="button" className="invd-receipt-btn no-print"
+                                onClick={fetchPayments}>Retry</button>}
+                        </div>
+                    ) : paymentsLoading || loadedPaymentsFor !== id ? (
+                        <p className="invd-no-payments" role="status">Loading payment history...</p>
+                    ) : payments.length === 0 ? (
+                        <p className="invd-no-payments">No payments recorded yet.</p>
+                    ) : (
+                        <>
+                            <PaymentHistoryTable payments={payments} currencyCode={invoice.currency}
+                                onPrintReceipt={printOnly ? null : (payment) => handlePrint("receipt", payment)} />
+                            <div className="invd-payment-history-total">
+                                <span>Total of listed payments</span>
+                                <strong>{currency(payments.reduce((sum, payment) => sum + Number(payment.amount || 0), 0), invoice.currency)}</strong>
+                            </div>
+                        </>
                     )}
                 </section>
 
@@ -694,6 +819,58 @@ const handleRejectApproval = (e) => {
                 </footer>
 
             </article>
+    );
+
+    const printDocument = printSelection.mode === "invoice"
+        ? renderInvoiceDocument(true)
+        : <PaymentPrintDocument invoice={invoice} companyProfile={companyProfile}
+            payments={payments} payment={printSelection.mode === "receipt" ? printSelection.payment : null} />;
+
+    return (
+        <div className="invoice-details-page">
+            {String(invoice._id) === id && createPortal(
+                <div className="invd-print-output" aria-hidden="true">{printDocument}</div>,
+                document.body
+            )}
+
+            {/* PAGE HEADER */}
+
+            <div className="invd-page-header no-print">
+                <button
+                    className="invd-back-btn"
+                    onClick={() =>
+                        navigate("/api/admin/dashboard/invoices")
+                    }
+                >
+                    <ArrowLeft size={17} />
+                    Back to Invoices
+                </button>
+
+                <button
+                    className="invd-print-btn"
+                    onClick={() => handlePrint("invoice")}
+                    disabled={!canPrintPayments}
+                >
+                    <Printer size={17} />
+                    Print / Save PDF
+                </button>
+            </div>
+
+            {error && (
+                <div className="invd-alert invd-alert-error no-print">
+                    {error}
+                </div>
+            )}
+
+            {success && (
+                <div className="invd-alert invd-alert-success no-print">
+                    {success}
+                </div>
+            )}
+
+            {/* INVOICE DOCUMENT */}
+
+            {renderInvoiceDocument(false)}
 
             {/* INVOICE MANAGEMENT */}
 
