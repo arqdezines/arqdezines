@@ -8,12 +8,16 @@ import {
     } from "../validators/authValidator.js";
 import generateToken from "../utils/generateToken.js";
 
-const cookieOptions = {
-  httpOnly: true,
-  secure: true,
-  sameSite: "none",
-  path: "/",
-  maxAge: 24 * 60 * 60 * 1000,
+const getCookieOptions = () => {
+    const isProduction =
+        process.env.NODE_ENV === "production";
+
+    return {
+        httpOnly: true,
+        secure: isProduction,
+        sameSite: isProduction ? "none" : "lax",
+        path: "/",
+    };
 };
 
 
@@ -81,7 +85,10 @@ export const loginAdmin = async (req, res, next) => {
         // Generate JWT with token version
         const token = generateToken(admin._id, tokenVersion);
 
-        res.cookie("adminToken", token, cookieOptions);
+        res.cookie("adminToken", token, {
+            ...getCookieOptions(),
+            maxAge: 24 * 60 * 60 * 1000,
+        });
 
         return res.status(200).json({
             success: true,
@@ -111,12 +118,7 @@ export const getCurrentAdmin = async (req, res) => {
 };
 
 export const logoutAdmin = async (req, res) => {
-    res.clearCookie("adminToken", {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === "production",
-        sameSite: "lax",
-        path: "/",
-    });
+    res.clearCookie("adminToken", getCookieOptions());
 
     return res.status(200).json({
         success: true,
@@ -170,7 +172,7 @@ export const changeAdminPassword = async (req, res, next) => {
             }
         );
 
-        res.clearCookie("adminToken", cookieOptions);
+        res.clearCookie("adminToken", getCookieOptions());
 
         return res.status(200).json({
             success: true,
@@ -190,7 +192,7 @@ export const logoutAllDevices = async (req, res, next) => {
             }
         );
 
-        res.clearCookie("adminToken", cookieOptions);
+        res.clearCookie("adminToken", getCookieOptions());
 
         return res.status(200).json({
             success: true,

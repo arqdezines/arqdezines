@@ -20,6 +20,7 @@ import clientProjectRoutes from "./routes/clientProjectRoutes.js";
 import invoiceRoutes from "./routes/invoiceRoutes.js";
 import paymentRoutes from "./routes/paymentRoutes.js";
 import reportRoutes from "./routes/reportRoutes.js";
+import dashboardRoutes from "./routes/dashboardRoutes.js";
 
 // SEO routes
 import sitemapRoutes from "./routes/sitemapRoutes.js";
@@ -197,6 +198,7 @@ app.use("/api/reports", reportRoutes);
 ========================================= */
 
 app.use("/api/company-profile", companyProfileRoutes);
+app.use("/api/dashboard", dashboardRoutes);
 
 /* =========================================
    404 ROUTE HANDLER
